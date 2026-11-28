@@ -5,6 +5,7 @@ import { objects } from "./sanity/schema/objects";
 import { blocks } from "./sanity/schema/blocks";
 import { documents, SINGLETONS } from "./sanity/schema/documents";
 import { structure } from "./sanity/structure";
+import { helpTool } from "./sanity/help-tool";
 
 // no site (Astro/Vite) as variáveis vêm de import.meta.env; nos comandos `npx sanity`, de process.env
 const env: Record<string, string | undefined> =
@@ -57,6 +58,8 @@ export default defineConfig({
       },
     }),
   ],
+  // aba "Ajuda" (guia com passo a passo) ao lado de Conteúdo e Prévia
+  tools: (prev) => [...prev, helpTool],
   schema: {
     types: [...objects, ...blocks, ...documents],
     // documentos únicos não aparecem no "criar novo"

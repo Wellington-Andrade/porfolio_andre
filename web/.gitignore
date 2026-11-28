@@ -6,3 +6,6 @@ dist/
 .env
 .env.*
 !.env.example
+# capturas brutas do guia (as versões finais ficam em public/ajuda/img)
+docs-src/shots/
+docs-src/tpl/
