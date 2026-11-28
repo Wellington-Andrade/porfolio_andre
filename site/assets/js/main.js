@@ -99,6 +99,8 @@ function translateStatic() {
 /* ---------- project block ---------- */
 function projectHTML(p, idx) {
   const items = p.pages.map(img);
+  // imagem sozinha ocupa a largura toda: em tela grande o navegador pega a versão em alta (2105px)
+  const sizes = items.length === 1 ? "(max-width: 860px) 100vw, min(1440px, 100vw)" : "(max-width: 860px) 100vw, 50vw";
   return `
     <article class="project" id="p-${idx}" data-tags="${esc((p.tags || []).map(L).join("|"))}">
       <header class="project-head">
@@ -112,7 +114,7 @@ function projectHTML(p, idx) {
         ${items
           .map(
             (it) => `<button class="shot" data-full="${esc(it.src)}" aria-label="${esc(T("enlarge"))}">
-              <img src="${esc(it.thumb)}" alt="${esc(it.alt)}" loading="lazy" width="1053" height="744">
+              <img src="${esc(it.thumb)}"${it.thumb !== it.src ? ` srcset="${esc(it.thumb)} 1053w, ${esc(it.src)} 2105w" sizes="${sizes}"` : ""} alt="${esc(it.alt)}" loading="lazy" width="1053" height="744">
             </button>`
           )
           .join("")}
