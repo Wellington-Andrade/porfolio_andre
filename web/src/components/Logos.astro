@@ -1,7 +1,7 @@
 ---
 // Faixa "Já trabalhei com". Na página de Marcas tem o botão temporário Passando × Estático.
 import { UI, t, type Lang } from "../lib/i18n";
-import type { Site } from "../lib/content";
+import { clean, type Site } from "../lib/content";
 interface Props { site: Site; lang: Lang; inset?: boolean; toggle?: boolean }
 const { site, lang, inset = false, toggle = false } = Astro.props;
 const logos = site.settings.logos;
@@ -22,7 +22,7 @@ const logos = site.settings.logos;
         {/* a lista é duplicada pra rolagem infinita emendar sem pulo; a cópia fica oculta pra leitores de tela */}
         {[false, true].map((copy) => (
           <ul class="logos-row" aria-hidden={copy ? "true" : undefined}>
-            {logos.map((l) => <li><img src={l.img!.src} alt={copy ? "" : l.name} loading="lazy" /></li>)}
+            {logos.map((l) => <li><img src={l.img!.src} alt={copy ? "" : clean(l.name)} loading="lazy" /></li>)}
           </ul>
         ))}
       </div>

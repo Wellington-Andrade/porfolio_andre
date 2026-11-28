@@ -3,7 +3,7 @@
 import Pic from "./Pic.astro";
 import Shot from "./Shot.astro";
 import { UI, t, href, type Lang } from "../lib/i18n";
-import type { Brand, Section } from "../lib/content";
+import { clean, type Brand, type Section } from "../lib/content";
 interface Props { s: Section; brand: Brand; lang: Lang; first: boolean }
 const { s, brand, lang, first } = Astro.props as { s: any; brand: Brand; lang: Lang; first: boolean };
 const RATIO: Record<string, string> = { portrait: "4 / 5", square: "1 / 1", landscape: "16 / 10", tall: "1 / 2.75" };
@@ -18,7 +18,7 @@ const H = first ? "h1" : "h2";
       {first && <a class="back" href={back}>{t(UI.back, lang)}</a>}
       {s.eyebrow && <p class="eyebrow">{s.eyebrow}</p>}
       {s.type === "heroLogo"
-        ? <H class="bh-logo"><Pic img={s.logo} eager={first} alt={brand.name} sizes="(max-width: 860px) 86vw, 760px" /></H>
+        ? <H class="bh-logo"><Pic img={s.logo} eager={first} alt={clean(brand.name)} sizes="(max-width: 860px) 86vw, 760px" /></H>
         : <H class="bh-title">{s.title || brand.name}</H>}
       {s.text && <p class="lead">{s.text}</p>}
     </div>

@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Logos from "../components/Logos.astro";
 import Pic from "../components/Pic.astro";
 import { UI, t, href, type Lang } from "../lib/i18n";
-import { getSite } from "../lib/content";
+import { getSite, clean } from "../lib/content";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const site = await getSite(lang);
@@ -13,7 +13,7 @@ const tiles = (["marcas", "produto", "design"] as const).map((id) => ({ id, titl
 <Base lang={lang} site={site} page="home">
   <section class="hero">
     {s.heroLogo
-      ? <Pic img={s.heroLogo} class="hero-bg" eager sizes="clamp(1091px, 126vw, 1723px)" alt={`Logo de ${s.name}`} />
+      ? <Pic img={s.heroLogo} class="hero-bg" eager sizes="clamp(1091px, 126vw, 1723px)" alt={`Logo de ${clean(s.name)}`} />
       : <img class="hero-bg" src="/assets/img/logo-hero.webp" alt="" />}
     <h1 class="visually-hidden">{s.name}</h1>
     <button type="button" class="scroll-cue" aria-label={t(UI.scroll, lang)}>
