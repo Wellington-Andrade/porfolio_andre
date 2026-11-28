@@ -284,6 +284,7 @@ const UI = {
     "home.design.title": "Design",
     "home.design.text": { pt: "Ilustração, editorial e design gráfico autoral.", en: "Illustration, editorial and original graphic design." },
     "home.about": { pt: "Sobre", en: "About" },
+    "home.scroll": { pt: "Role", en: "Scroll" },
     "marcas.title": { pt: "Marcas", en: "Brands" },
     "marcas.lead": { pt: "Identidade visual, assets gráficos e materiais de marca. Escolha uma marca para ver os trabalhos.", en: "Visual identity, graphic assets and brand materials. Pick a brand to see the work." },
     "design.lead": { pt: "Ilustração, editorial e design gráfico.", en: "Illustration, editorial and graphic design." },

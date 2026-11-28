@@ -516,6 +516,21 @@ function setupCounters() {
   nums.forEach((el) => io.observe(el));
 }
 
+/* ---------- home: indicador "role pra baixo" ---------- */
+function setupScrollCue() {
+  const cue = document.querySelector(".scroll-cue");
+  if (!cue) return;
+  const label = cue.querySelector(".scroll-cue-label");
+  if (label) cue.setAttribute("aria-label", label.textContent);
+  const update = () => cue.classList.toggle("hide", scrollY > 40);
+  addEventListener("scroll", update, { passive: true });
+  update();
+  cue.addEventListener("click", () => {
+    const target = document.querySelector(".logos") || document.querySelector(".sections");
+    if (target) target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
+}
+
 /* ---------- animações ---------- */
 // Entrada ao rolar: os elementos sobem e aparecem quando entram na tela.
 // Só é ativado via JS — sem JS (ou com "reduzir movimento"), tudo aparece normal.
@@ -566,5 +581,6 @@ renderChrome();
 renderLogos();
 setupTileSlides();
 setupLightbox();
+setupScrollCue();
 setupMotion();
 setupCounters();
