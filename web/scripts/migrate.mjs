@@ -4,7 +4,7 @@
 //
 // Uso (depois de configurar o .env com o projeto do Sanity e fazer `npx sanity login`):
 //   npm run migrate
-//   npx sanity dataset import .migration/import.ndjson production --replace
+//   npx sanity dataset import .migration/import.ndjson --dataset production --replace
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
@@ -30,4 +30,4 @@ mkdirSync(join(root, ".migration"), { recursive: true });
 const out = docs.map((d) => JSON.stringify(convert(d))).join("\n") + "\n";
 writeFileSync(join(root, ".migration", "import.ndjson"), out);
 console.log(`.migration/import.ndjson: ${docs.length} documentos, ${images} referências de imagem`);
-console.log("Agora: npx sanity dataset import .migration/import.ndjson production --replace");
+console.log("Agora: npx sanity dataset import .migration/import.ndjson --dataset production --replace");

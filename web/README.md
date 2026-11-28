@@ -70,7 +70,7 @@ npm run dev        # http://localhost:4321  (admin: /admin/ quando o .env tiver 
 4. Subir o conteúdo atual (textos + 90 imagens):
    ```
    npm run migrate
-   npx sanity dataset import .migration/import.ndjson production --replace
+   npx sanity dataset import .migration/import.ndjson --dataset production --replace
    ```
 5. Em sanity.io/manage → API → CORS: liberar `http://localhost:4321` (com credenciais) e, depois, o domínio do site.
 6. `npm run dev` e abrir `/admin/`.
