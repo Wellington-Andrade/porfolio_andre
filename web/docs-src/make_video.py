@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SHOTS = os.path.join(HERE, "shots")
 OUT = os.path.join(HERE, "..", "public", "ajuda", "video-nova-marca.mp4")
 MARKS = json.load(open(os.path.join(HERE, "marks.json"), encoding="utf-8"))
-W, H, IMG_H, FPS = 1280, 900, 800, 25
+W, H, IMG_H, FPS = 800, 560, 500, 25
 HOLD, FADE = 3.0, 0.4
 FONT = r"C:\Windows\Fonts\bahnschrift.ttf"
 YELLOW = (255, 204, 0)
@@ -52,15 +52,15 @@ def card(title, sub=None):
     im = Image.new("RGB", (W, H), (11, 12, 16))
     d = ImageDraw.Draw(im)
     logo = Image.open(os.path.join(HERE, "demo", "marez-logo.png")).convert("RGBA")
-    logo = logo.resize((int(logo.width * .42), int(logo.height * .42)), Image.LANCZOS)
-    im.paste(logo, ((W - logo.width) // 2, 250), logo)
-    f = font(58, "Bold Condensed")
+    logo = logo.resize((int(logo.width * .28), int(logo.height * .28)), Image.LANCZOS)
+    im.paste(logo, ((W - logo.width) // 2, 150), logo)
+    f = font(40, "Bold Condensed")
     tw = d.textlength(title, font=f)
-    d.text(((W - tw) / 2, 470), title, font=f, fill=(236, 235, 231))
+    d.text(((W - tw) / 2, 290), title, font=f, fill=(236, 235, 231))
     if sub:
-        f2 = font(28)
+        f2 = font(20)
         tw = d.textlength(sub, font=f2)
-        d.text(((W - tw) / 2, 560), sub, font=f2, fill=(141, 143, 150))
+        d.text(((W - tw) / 2, 350), sub, font=f2, fill=(141, 143, 150))
     return im
 
 def slide_frames(name, caption, keys, n):
@@ -68,7 +68,7 @@ def slide_frames(name, caption, keys, n):
     if name in ("intro", "outro"):
         base = card(caption, "Guia do admin · portfólio André Alves" if name == "intro" else "Guia do admin")
         return [base] * n
-    shot = Image.open(os.path.join(SHOTS, name + ".png")).convert("RGB").resize((W, IMG_H), Image.LANCZOS)
+    shot = Image.open(os.path.join(SHOTS, name + ".png")).convert("RGB")
     s = W / 800
     ov = shot.copy()
     d = ImageDraw.Draw(ov)
@@ -93,12 +93,12 @@ def slide_frames(name, caption, keys, n):
     # legenda
     bar = Image.new("RGB", (W, H - IMG_H), (11, 12, 16))
     bd = ImageDraw.Draw(bar)
-    fc = font(36)
+    fc = font(24)
     tw = bd.textlength(caption, font=fc)
-    bd.text(((W - tw) / 2, 30), caption, font=fc, fill=(236, 235, 231))
+    bd.text(((W - tw) / 2, 16), caption, font=fc, fill=(236, 235, 231))
     frames = []
     for i in range(n):
-        z = 1 + 0.06 * (i / max(1, n - 1))
+        z = 1.0
         cw, ch = W / z, IMG_H / z
         x0 = min(max(fx - cw / 2, 0), W - cw); y0 = min(max(fy - ch / 2, 0), IMG_H - ch)
         img = ov.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, IMG_H), Image.BILINEAR)
@@ -108,7 +108,7 @@ def slide_frames(name, caption, keys, n):
 
 hold = int(HOLD * FPS); fade = int(FADE * FPS)
 cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-       "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "22", "-preset", "medium", "-movflags", "+faststart", OUT]
+       "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "medium", "-movflags", "+faststart", OUT]
 p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 prev_last = None
 total = 0
