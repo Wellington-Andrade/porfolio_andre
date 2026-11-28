@@ -15,7 +15,9 @@ export default defineConfig({
   site: env.SITE_URL || "https://andre-alves-portfolio.vercel.app",
   output: preview ? "server" : "static",
   adapter: vercel(),
-  trailingSlash: "always",
+  // "ignore": o admin usa endereços sem barra no fim (/admin/structure/brand;piet) e precisa
+  // sobreviver a um F5; as páginas do site continuam com links terminando em "/"
+  trailingSlash: "ignore",
   // a ponte da prévia (visual editing) importa react/compiler-runtime, que é CommonJS:
   // sem pré-empacotar, o navegador recebe o arquivo cru e o script quebra no servidor de dev
   vite: { optimizeDeps: { include: ["react/compiler-runtime"] } },

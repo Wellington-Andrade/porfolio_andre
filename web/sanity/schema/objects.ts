@@ -7,7 +7,7 @@ export const localeString = defineType({
   type: "object",
   options: { columns: 2 },
   fields: [
-    defineField({ name: "pt", title: "Português", type: "string" }),
+    defineField({ name: "pt", title: "Português", type: "string", description: "Texto principal do site." }),
     defineField({ name: "en", title: "English", type: "string", description: "Se ficar vazio, usa o português." }),
   ],
 });
@@ -18,7 +18,7 @@ export const localeText = defineType({
   type: "object",
   options: { columns: 2 },
   fields: [
-    defineField({ name: "pt", title: "Português", type: "text", rows: 5 }),
+    defineField({ name: "pt", title: "Português", type: "text", rows: 5, description: "Texto principal do site." }),
     defineField({ name: "en", title: "English", type: "text", rows: 5, description: "Se ficar vazio, usa o português." }),
   ],
 });
@@ -109,8 +109,8 @@ export const project = defineType({
     }),
   ],
   preview: {
-    select: { title: "title.pt", media: "images.0", n: "images" },
-    prepare: ({ title, media, n }) => ({ title, media, subtitle: `${n?.length || 0} imagem(ns)` }),
+    select: { title: "title.pt", media: "images.0", tag: "tags.0.name.pt" },
+    prepare: ({ title, media, tag }) => ({ title, media, subtitle: tag ? `Projeto · ${tag}` : "Projeto" }),
   },
 });
 

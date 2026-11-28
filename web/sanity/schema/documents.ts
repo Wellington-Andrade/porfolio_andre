@@ -58,7 +58,15 @@ export const brand = defineType({
     defineField({
       name: "sections", title: "Seções da página", type: "array", group: "page",
       of: blockTypes,
-      options: { insertMenu: { views: [{ name: "list" }] } },
+      // menu "Add item" com miniatura de cada template (imagens em public/modelos-admin/)
+      options: {
+        insertMenu: {
+          views: [
+            { name: "grid", previewImageUrl: (type: string) => `/modelos-admin/${type}.webp` },
+            { name: "list" },
+          ],
+        },
+      },
       description: "Monte a página empilhando seções. Arraste pra reordenar.",
     }),
   ],

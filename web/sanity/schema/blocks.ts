@@ -138,8 +138,9 @@ export const imageGrid = defineType({
     defineField({ name: "light", title: "Fundo claro", type: "boolean", initialValue: false, description: "Cards brancos com a imagem inteira (sem cortar). Bom pra logos." }),
   ],
   preview: {
-    select: { t: "title", media: "images.0", n: "images", c: "columns" },
-    prepare: ({ t, media, n, c }) => ({ title: pt(t) || "Grade de imagens", subtitle: `Grade · ${n?.length || 0} imagens · ${c || 3} colunas`, media }),
+    // (a miniatura não consegue contar itens de uma lista, então mostra só as colunas)
+    select: { t: "title", media: "images.0", c: "columns", light: "light" },
+    prepare: ({ t, media, c, light }) => ({ title: pt(t) || "Grade de imagens", subtitle: `Grade · ${c || 3} colunas${light ? " · fundo claro" : ""}`, media }),
   },
 });
 
@@ -203,8 +204,8 @@ export const credits = defineType({
     }),
   ],
   preview: {
-    select: { n: "items" },
-    prepare: ({ n }) => ({ title: "Créditos", subtitle: `${n?.length || 0} linha(s)` }),
+    select: { t: "title", first: "items.0.name" },
+    prepare: ({ t, first }) => ({ title: pt(t) || "Créditos", subtitle: first ? `Créditos · ${first}…` : "Créditos" }),
   },
 });
 
