@@ -504,3 +504,8 @@ p { margin: 0; }
   .bpair-row, .bimgtext { grid-template-columns: 1fr; }
   .bimgtext.right > .shot { order: 0; }
 }
+
+/* Abertura com logo: o logo nunca passa de ~metade da altura da tela (um logo quadrado ou
+   uma imagem alta não estoura a abertura) e não é esticado além do tamanho real do arquivo */
+.bh-logo img { width: auto; max-width: min(760px, 86vw); max-height: 56vh; }
+.bh-solid .bh-logo img { max-width: min(560px, 80vw); }

@@ -25,14 +25,18 @@ export const heroLogo = defineType({
   type: "object",
   icon: StarIcon,
   fields: [
-    defineField({ name: "logo", title: "Logo (PNG transparente)", type: "picture", validation: (r) => r.required() }),
-    defineField({ name: "background", title: "Foto de fundo", type: "picture", description: "Opcional." }),
+    defineField({
+      name: "logo", title: "Logo (PNG transparente)", type: "picture", validation: (r) => r.required(),
+      description: "Aparece grande no lugar do título. Use PNG com fundo transparente — uma foto comum aparece como um retângulo. Funciona melhor com logo largo e baixo (tipo o PIET). Largura máxima 760px; altura máxima de meia tela.",
+    }),
+    defineField({ name: "background", title: "Foto de fundo", type: "picture", description: "Opcional. Fica escurecida atrás do logo, ocupando a tela toda. Sem foto, o logo fica centralizado no preto." }),
     eyebrow,
     lead,
   ],
   preview: {
-    select: { media: "logo", e: "eyebrow" },
-    prepare: ({ media, e }) => ({ title: "Abertura com logo", subtitle: pt(e), media }),
+    // miniatura: a foto de fundo (o logo cortado num quadradinho fica irreconhecível)
+    select: { bg: "background", logo: "logo", e: "eyebrow" },
+    prepare: ({ bg, logo, e }) => ({ title: "Abertura com logo", subtitle: pt(e) || "Logo como título", media: bg || logo }),
   },
 });
 
