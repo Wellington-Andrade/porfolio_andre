@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import Projects from "../components/Projects.astro";
+import { UI, t, type Lang } from "../lib/i18n";
+import { getSite } from "../lib/content";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const site = await getSite(lang);
+const p = site.product;
+---
+<Base lang={lang} site={site} page="produto" title={t(UI.titleProduct, lang)}>
+  <section class="page-head">
+    <h1 set:html={t(UI.productTitle, lang)} />
+    {(p.eyebrow || p.years) && <p class="eyebrow">{[p.eyebrow, p.years].filter(Boolean).join(" · ")}</p>}
+    {p.text && <p class="lead">{p.text}</p>}
+    {p.stats.length > 0 && (
+      <ul class="stats">{p.stats.map((s) => <li><strong>{s.value}</strong><span>{s.label}</span></li>)}</ul>
+    )}
+  </section>
+  <Projects projects={p.projects} lang={lang} filterLabel={t(UI.filterBrand, lang)} />
+</Base>

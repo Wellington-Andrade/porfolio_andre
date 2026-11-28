@@ -1,0 +1,13 @@
+---
+// Imagem clicável que abre no visualizador (lightbox) em alta
+import Pic from "./Pic.astro";
+import { UI, t, type Lang } from "../lib/i18n";
+import type { Img } from "../lib/content";
+interface Props { img: Img | null | undefined; lang: Lang; sizes?: string; class?: string; eager?: boolean; cover?: boolean }
+const { img, lang, sizes, class: cls = "", eager, cover } = Astro.props;
+---
+{img && (
+  <button type="button" class={`shot ${cls}`} data-full={img.full} aria-label={t(UI.enlarge, lang)}>
+    <Pic img={img} sizes={sizes} eager={eager} cover={cover} />
+  </button>
+)}

@@ -1,0 +1,87 @@
+---
+// Um template de seção da página de marca (os mesmos tipos do admin: sanity/schema/blocks.ts)
+import Pic from "./Pic.astro";
+import Shot from "./Shot.astro";
+import { UI, t, href, type Lang } from "../lib/i18n";
+import type { Brand, Section } from "../lib/content";
+interface Props { s: Section; brand: Brand; lang: Lang; first: boolean }
+const { s, brand, lang, first } = Astro.props as { s: any; brand: Brand; lang: Lang; first: boolean };
+const RATIO: Record<string, string> = { portrait: "4 / 5", square: "1 / 1", landscape: "16 / 10", tall: "1 / 2.75" };
+const back = href(lang, "/marcas/");
+// só a primeira seção leva o título principal (h1) e o "← Marcas"
+const H = first ? "h1" : "h2";
+---
+{(s.type === "heroLogo" || s.type === "heroTitle") && (
+  <section class:list={["bh", { "bh-solid": !s.background }]}>
+    {s.background && <Pic img={s.background} class="bh-bg" eager={first} alt="" cover />}
+    <div class="wrap bh-content">
+      {first && <a class="back" href={back}>{t(UI.back, lang)}</a>}
+      {s.eyebrow && <p class="eyebrow">{s.eyebrow}</p>}
+      {s.type === "heroLogo"
+        ? <H class="bh-logo"><Pic img={s.logo} eager={first} alt={brand.name} sizes="(max-width: 860px) 86vw, 760px" /></H>
+        : <H class="bh-title">{s.title || brand.name}</H>}
+      {s.text && <p class="lead">{s.text}</p>}
+    </div>
+  </section>
+)}
+{s.type === "heroImage" && (
+  <section class="bh bh-plain">
+    {first && <div class="wrap bh-top"><a class="back" href={back}>{t(UI.back, lang)}</a><h1 class="visually-hidden">{brand.name}</h1></div>}
+    <Shot img={s.image} lang={lang} class="bh-plain-img" eager={first} />
+  </section>
+)}
+{s.type === "textBlock" && (
+  <section class:list={["btext wrap", { center: s.align === "center" }]}>
+    {s.eyebrow && <p class="eyebrow">{s.eyebrow}</p>}
+    {s.title && <h2>{s.title}</h2>}
+    {s.text && <p class="lead">{s.text}</p>}
+  </section>
+)}
+{s.type === "fullImage" && (
+  <figure class="bfull">
+    <Shot img={s.image} lang={lang} eager={first} />
+    {s.caption && <figcaption class="wrap">{s.caption}</figcaption>}
+  </figure>
+)}
+{s.type === "imageGrid" && (
+  <section
+    class:list={["bg-grid", { "has-bg": s.background, light: s.light }]}
+    style={s.background ? `background-image:url('${s.background.full}')` : undefined}
+  >
+    <div class="wrap">
+      {s.title && <h2 class="block-title">{s.title}</h2>}
+      <div class="cards" style={`--cols:${s.columns};--ratio:${RATIO[s.ratio] || RATIO.portrait}`}>
+        {s.images.map((im: any) => (
+          <Shot img={im} lang={lang} class="card" cover sizes={`(max-width: 860px) 50vw, ${Math.round(100 / s.columns)}vw`} />
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+{s.type === "imagePair" && (
+  <figure class="bpair">
+    <div class="bpair-row">
+      <Shot img={s.left} lang={lang} sizes="(max-width: 860px) 100vw, 50vw" />
+      <Shot img={s.right} lang={lang} sizes="(max-width: 860px) 100vw, 50vw" />
+    </div>
+    {s.caption && <figcaption class="wrap">{s.caption}</figcaption>}
+  </figure>
+)}
+{s.type === "imageText" && (
+  <section class:list={["bimgtext wrap", { right: s.side === "right" }]}>
+    <Shot img={s.image} lang={lang} sizes="(max-width: 860px) 100vw, 50vw" />
+    <div class="bimgtext-body">
+      {s.eyebrow && <p class="eyebrow">{s.eyebrow}</p>}
+      {s.title && <h2>{s.title}</h2>}
+      {s.text && <p class="lead">{s.text}</p>}
+    </div>
+  </section>
+)}
+{s.type === "credits" && s.items.length > 0 && (
+  <section class="bcredits wrap">
+    {s.title && <h2 class="block-title">{s.title}</h2>}
+    <dl>
+      {s.items.map((c: any) => <div><dt>{c.role}</dt><dd>{c.name}</dd></div>)}
+    </dl>
+  </section>
+)}

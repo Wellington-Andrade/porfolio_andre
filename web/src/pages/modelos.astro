@@ -1,0 +1,55 @@
+---
+// Catálogo dos templates de seção (referência pra montar páginas de marca no admin).
+// Fica fora do menu e não é indexada pelo Google. Usa imagens que já existem no site.
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import { getSite, img } from "../lib/content";
+import { imageSize } from "../../scripts/image-size.mjs";
+
+const lang = "pt" as const;
+const site = await getSite(lang);
+const p = (path: string, ..._: number[]) => {
+  const { width, height } = imageSize(`public${path}`);
+  return img({ _type: "picture", _local: path, _w: width, _h: height })!;
+};
+const poster = (n: number) => p(`/assets/img/piet/poster-${String(n).padStart(2, "0")}.webp`, 600, 750);
+const brand = { id: "modelo", name: "Marca exemplo", slug: "modelo", tagline: "", cover: null, sections: [] } as any;
+const lorem = "Texto de exemplo. Aqui entra a descrição do trabalho: o que foi feito, pra quem e por quê.";
+
+const demos: { name: string; note: string; s: any }[] = [
+  { name: "Abertura com logo", note: "Logo PNG transparente no lugar do título, sobre foto (Piet). Sem foto, fica centralizado no preto (Amen).",
+    s: { type: "heroLogo", logo: p("/assets/img/piet/wordmark.webp", 1600, 400), background: p("/assets/img/piet/stadium.webp", 2105, 1120), eyebrow: "Linha de cima · 2026", text: lorem } },
+  { name: "Abertura com título", note: "Sem foto: centralizado no preto (Exclusivist). Com foto: alinhado à esquerda sobre ela.",
+    s: { type: "heroTitle", title: "Título grande", eyebrow: "Logos / Assets", text: lorem } },
+  { name: "Abertura só com imagem", note: "Uma imagem inteira no topo, sem texto por cima.",
+    s: { type: "heroImage", image: p("/assets/pages/p12.webp", 2105, 1488) } },
+  { name: "Texto (esquerda)", note: "Título + parágrafo.", s: { type: "textBlock", align: "left", eyebrow: "Manual de marca", title: "Título da seção", text: lorem } },
+  { name: "Texto (centralizado)", note: "A mesma seção, centralizada.", s: { type: "textBlock", align: "center", eyebrow: "Manual de marca", title: "Título da seção", text: lorem } },
+  { name: "Imagem inteira", note: "De ponta a ponta, com legenda opcional.", s: { type: "fullImage", image: p("/assets/pages/p09.webp", 2105, 1488), caption: "Legenda" } },
+  { name: "Grade com foto de fundo", note: "2, 3 ou 4 colunas; formatos retrato, quadrado, paisagem ou alto.",
+    s: { type: "imageGrid", title: "Logos / Assets", columns: 3, ratio: "portrait", background: p("/assets/img/piet/stadium.webp", 2105, 1120), light: false, images: [1, 2, 3].map(poster) } },
+  { name: "Grade com fundo claro", note: "Cards brancos, imagem inteira sem cortar (bom pra logos).",
+    s: { type: "imageGrid", columns: 3, ratio: "landscape", light: true, images: [1, 2, 3].map((n) => p(`/assets/img/exclusivist/logo-${n}.webp`, 1200, 750)) } },
+  { name: "Dupla de imagens", note: "Duas imagens lado a lado (no celular, empilhadas).",
+    s: { type: "imagePair", left: p("/assets/pages/p13.webp", 2105, 1488), right: p("/assets/pages/p14.webp", 2105, 1488), caption: "Legenda" } },
+  { name: "Imagem + texto", note: "Imagem de um lado, texto do outro (dá pra inverter).",
+    s: { type: "imageText", side: "left", image: poster(2), eyebrow: "Coleção", title: "Título da seção", text: lorem } },
+  { name: "Créditos", note: "Função e nome.",
+    s: { type: "credits", title: "Créditos", items: [{ role: "Direção criativa", name: "Nome Sobrenome" }, { role: "Fotografia", name: "Nome Sobrenome" }, { role: "Styling", name: "André Alves" }] } },
+];
+---
+<Base lang={lang} site={site} page="marca" title="Modelos de seção" single>
+  <meta name="robots" content="noindex" slot="head" />
+  <div class="wrap bh-top"><h1 class="visually-hidden">Modelos de seção</h1></div>
+  {demos.map((d) => (
+    <>
+      <div class="wrap model-label"><strong>{d.name}</strong><span>{d.note}</span></div>
+      <Section s={d.s} brand={brand} lang={lang} first={false} />
+    </>
+  ))}
+</Base>
+<style is:global>
+  .model-label { display: grid; gap: 4px; margin-top: 72px; padding-block: 14px; border-top: 1px dashed var(--line); font: 600 14px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .model-label strong { color: var(--text); font-size: 16px; }
+  .model-label span { text-transform: none; letter-spacing: 0; font: 400 14px var(--body); }
+</style>

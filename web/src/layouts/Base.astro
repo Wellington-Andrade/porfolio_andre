@@ -1,0 +1,100 @@
+---
+import "../styles/style.css";
+import { UI, t, href, swapLang, type Lang } from "../lib/i18n";
+import { PREVIEW, clean, type Site } from "../lib/content";
+
+interface Props {
+  lang: Lang;
+  site: Site;
+  page: "home" | "marcas" | "marca" | "produto" | "design";
+  title?: string;
+  description?: string;
+  single?: boolean; // página que só existe em português (sem versão /en)
+}
+const { lang, site, page, title, description, single = false } = Astro.props;
+const s = site.settings;
+const fullTitle = clean(title ? `${title} — ${s.name}` : `${s.name} — ${t(UI.titleHome, lang)}`);
+const desc = clean(description || t(UI.description, lang));
+const url = new URL(Astro.url.pathname, Astro.site);
+const og = new URL("/assets/og.jpg", Astro.site);
+const other = single ? href(lang === "pt" ? "en" : "pt", "/") : swapLang(Astro.url.pathname, lang);
+const nav = [
+  ["marcas", t(UI.nav.marcas, lang)],
+  ["produto", t(UI.nav.produto, lang)],
+  ["design", t(UI.nav.design, lang)],
+] as const;
+// textos que o script do navegador usa (visualizador, botão de copiar e-mail...)
+const strings = Object.fromEntries(
+  (["prev", "next", "copied", "copyFail", "zoomIn", "zoomOut", "close", "lbHint", "enlarge"] as const).map((k) => [k, t(UI[k], lang)])
+);
+const VisualEditing = PREVIEW ? (await import("@sanity/astro/visual-editing")).VisualEditing : null;
+---
+<!doctype html>
+<html lang={lang === "pt" ? "pt-BR" : "en"}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc}>
+  <link rel="canonical" href={url}>
+  <link rel="alternate" hreflang="pt-BR" href={new URL(lang === "pt" ? Astro.url.pathname : other, Astro.site)}>
+  <link rel="alternate" hreflang="en" href={new URL(lang === "en" ? Astro.url.pathname : other, Astro.site)}>
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#030408">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={clean(s.name)}>
+  <meta property="og:locale" content={lang === "pt" ? "pt_BR" : "en_US"}>
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={desc}>
+  <meta property="og:url" content={url}>
+  <meta property="og:image" content={og}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content={og}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+  <slot name="head" />
+  {lang === "pt" && !PREVIEW && !single && (
+    /* primeira visita sem escolha salva e navegador em outro idioma: vai pra versão em inglês */
+    <script is:inline define:vars={{ other }}>
+      try {
+        if (!localStorage.getItem("lang") && !(navigator.language || "pt").toLowerCase().startsWith("pt")) location.replace(other + location.hash);
+      } catch (e) {}
+    </script>
+  )}
+</head>
+<body data-page={page}>
+  <header class="site-header">
+    <a class="brand" href={href(lang, "/")}><img src="/assets/img/logo-96.webp" alt="" width="34" height="34">{s.name}</a>
+    <nav aria-label={lang === "pt" ? "Principal" : "Main"}>
+      {nav.map(([id, label]) => (
+        <a href={href(lang, `/${id}/`)} aria-current={page === id || (page === "marca" && id === "marcas") ? "page" : undefined}>{label}</a>
+      ))}
+      <a class="lang-switch" href={other} data-lang={lang === "pt" ? "en" : "pt"} hreflang={lang === "pt" ? "en" : "pt-BR"}
+         title={t(UI.langLabel, lang)} aria-label={t(UI.langLabel, lang)}>{lang === "pt" ? "EN" : "PT"}</a>
+    </nav>
+  </header>
+  <main class={page === "marca" ? "brand-page" : page === "home" ? undefined : "wrap"}>
+    <slot />
+  </main>
+  <footer class="site-footer">
+    <div class="footer-row">
+      <span>{s.name}</span>
+      {s.instagram && <a href={`https://instagram.com/${clean(s.instagram)}`} target="_blank" rel="noopener">@{s.instagram}</a>}
+      {s.email && (
+        <button type="button" class="copy-email" data-email={clean(s.email)} title={t(UI.copy, lang)}>
+          <span class="copy-label">{s.email}</span>
+          <span class="copy-done" aria-live="polite"></span>
+        </button>
+      )}
+    </div>
+  </footer>
+  <script type="application/json" id="ui-strings" set:html={JSON.stringify(strings)} />
+  <script>import "../scripts/site.js";</script>
+  {VisualEditing && <VisualEditing enabled={true} zIndex={1000} />}
+</body>
+</html>

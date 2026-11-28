@@ -1,0 +1,1476 @@
+[
+  {
+    "_id": "settings",
+    "_type": "settings",
+    "name": "André Alves",
+    "instagram": "alvesrm_",
+    "email": "Andre032003@gmail.com",
+    "about": {
+      "_type": "localeText",
+      "pt": "Atuo como Designer Gráfico e de Produto, Estilista e Desenvolvedor de Produto para marcas de moda, com foco na viabilização das peças. Tenho experiência tanto na área criativa, como criação de coleções, estampas, assets, desenvolvimento de identidade visual, quanto nas etapas técnicas do processo, incluindo fichas técnicas, desenhos técnicos, conhecimento em processos têxteis, ajustes de modelagem, entre outros, sempre buscando consistência visual.",
+      "en": "I work as a Graphic and Product Designer, Stylist and Product Developer for fashion brands, focused on making garments production-ready. My experience spans the creative side — collections, prints, assets and visual identity — and the technical stages of the process, including tech packs, technical drawings, textile processes and pattern adjustments, always aiming for visual consistency."
+    },
+    "heroLogo": {
+      "_type": "picture",
+      "_local": "/assets/img/logo-hero.webp",
+      "_w": 2268,
+      "_h": 1322,
+      "alt": "Logo de André Alves"
+    },
+    "clientLogos": [
+      {
+        "_type": "clientLogo",
+        "_key": "k0001",
+        "name": "Piet",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-01.webp",
+          "_w": 269,
+          "_h": 78,
+          "alt": "Piet"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k0002",
+        "name": "Heineken",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-02.webp",
+          "_w": 262,
+          "_h": 136,
+          "alt": "Heineken"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k0003",
+        "name": "Swarovski",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-03.webp",
+          "_w": 373,
+          "_h": 142,
+          "alt": "Swarovski"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k0004",
+        "name": "Asics",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-04.webp",
+          "_w": 374,
+          "_h": 124,
+          "alt": "Asics"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k0005",
+        "name": "Oakley",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-05.webp",
+          "_w": 375,
+          "_h": 141,
+          "alt": "Oakley"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k0006",
+        "name": "P_Andrade",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-06.webp",
+          "_w": 374,
+          "_h": 49,
+          "alt": "P_Andrade"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k0007",
+        "name": "Puma",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-07.webp",
+          "_w": 234,
+          "_h": 182,
+          "alt": "Puma"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k0008",
+        "name": "KidSuper Studios",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-08.webp",
+          "_w": 329,
+          "_h": 130,
+          "alt": "KidSuper Studios"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k0009",
+        "name": "Peugeot",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-09.webp",
+          "_w": 188,
+          "_h": 206,
+          "alt": "Peugeot"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k000a",
+        "name": "Levi's",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-10.webp",
+          "_w": 374,
+          "_h": 154,
+          "alt": "Levi's"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k000b",
+        "name": "Petrobras",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-11.webp",
+          "_w": 171,
+          "_h": 171,
+          "alt": "Petrobras"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k000c",
+        "name": "0.0.0.0",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-12.webp",
+          "_w": 390,
+          "_h": 153,
+          "alt": "0.0.0.0"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k000d",
+        "name": "Reborn Studios",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-13.webp",
+          "_w": 235,
+          "_h": 148,
+          "alt": "Reborn Studios"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k000e",
+        "name": "Sight Studios",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-14.webp",
+          "_w": 308,
+          "_h": 79,
+          "alt": "Sight Studios"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k000f",
+        "name": "Halt Fever",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-15.webp",
+          "_w": 247,
+          "_h": 72,
+          "alt": "Halt Fever"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k000g",
+        "name": "Soleil Passionnés",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-16.webp",
+          "_w": 280,
+          "_h": 105,
+          "alt": "Soleil Passionnés"
+        }
+      },
+      {
+        "_type": "clientLogo",
+        "_key": "k000h",
+        "name": "Amen",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/clients/logo-17.webp",
+          "_w": 270,
+          "_h": 69,
+          "alt": "Amen"
+        }
+      }
+    ],
+    "tileMarcas": {
+      "_type": "homeTile",
+      "text": {
+        "_type": "localeString",
+        "pt": "Identidade, assets gráficos e manuais para marcas de moda.",
+        "en": "Identity, graphic assets and manuals for fashion brands."
+      },
+      "images": [
+        {
+          "_type": "picture",
+          "_local": "/assets/img/home/marcas.webp",
+          "_w": 960,
+          "_h": 1200,
+          "_key": "k000i"
+        },
+        {
+          "_type": "picture",
+          "_local": "/assets/img/home/marcas-2.webp",
+          "_w": 960,
+          "_h": 1200,
+          "_key": "k000j"
+        },
+        {
+          "_type": "picture",
+          "_local": "/assets/img/home/marcas-3.webp",
+          "_w": 960,
+          "_h": 1200,
+          "_key": "k000k"
+        },
+        {
+          "_type": "picture",
+          "_local": "/assets/img/home/marcas-4.webp",
+          "_w": 960,
+          "_h": 1200,
+          "_key": "k000l"
+        },
+        {
+          "_type": "picture",
+          "_local": "/assets/img/home/marcas-5.webp",
+          "_w": 960,
+          "_h": 1200,
+          "_key": "k000m"
+        }
+      ]
+    },
+    "tileProduto": {
+      "_type": "homeTile",
+      "text": {
+        "_type": "localeString",
+        "pt": "Desenvolvimento de produto e fichas técnicas: 600+ peças lançadas.",
+        "en": "Product development and tech packs: 600+ pieces released."
+      },
+      "images": [
+        {
+          "_type": "picture",
+          "_local": "/assets/img/home/produto.webp",
+          "_w": 960,
+          "_h": 1200,
+          "_key": "k000n"
+        },
+        {
+          "_type": "picture",
+          "_local": "/assets/img/home/produto-2.webp",
+          "_w": 960,
+          "_h": 1200,
+          "_key": "k000o"
+        },
+        {
+          "_type": "picture",
+          "_local": "/assets/img/home/produto-3.webp",
+          "_w": 960,
+          "_h": 1200,
+          "_key": "k000p"
+        },
+        {
+          "_type": "picture",
+          "_local": "/assets/img/home/produto-4.webp",
+          "_w": 960,
+          "_h": 1200,
+          "_key": "k000q"
+        },
+        {
+          "_type": "picture",
+          "_local": "/assets/img/home/produto-5.webp",
+          "_w": 960,
+          "_h": 1200,
+          "_key": "k000r"
+        }
+      ]
+    },
+    "tileDesign": {
+      "_type": "homeTile",
+      "text": {
+        "_type": "localeString",
+        "pt": "Ilustração, editorial e design gráfico autoral.",
+        "en": "Illustration, editorial and original graphic design."
+      },
+      "images": [
+        {
+          "_type": "picture",
+          "_local": "/assets/img/home/design.webp",
+          "_w": 960,
+          "_h": 1200,
+          "_key": "k000s"
+        },
+        {
+          "_type": "picture",
+          "_local": "/assets/img/home/design-2.webp",
+          "_w": 960,
+          "_h": 1200,
+          "_key": "k000t"
+        },
+        {
+          "_type": "picture",
+          "_local": "/assets/img/home/design-3.webp",
+          "_w": 960,
+          "_h": 1200,
+          "_key": "k000u"
+        },
+        {
+          "_type": "picture",
+          "_local": "/assets/img/home/design-4.webp",
+          "_w": 960,
+          "_h": 1200,
+          "_key": "k000v"
+        },
+        {
+          "_type": "picture",
+          "_local": "/assets/img/home/design-5.webp",
+          "_w": 960,
+          "_h": 1200,
+          "_key": "k000w"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "brand-piet",
+    "_type": "brand",
+    "name": "Piet",
+    "slug": {
+      "_type": "slug",
+      "current": "piet"
+    },
+    "tagline": {
+      "_type": "localeString",
+      "pt": "Farmers League SS/FW25 · assets gráficos e manual de marca",
+      "en": "Farmers League SS/FW25 · graphic assets and brand manual"
+    },
+    "cover": {
+      "_type": "picture",
+      "_local": "/assets/pages/p03.webp",
+      "_w": 2105,
+      "_h": 1489,
+      "alt": "Página 3 do portfólio"
+    },
+    "sections": [
+      {
+        "_key": "k000x",
+        "_type": "heroLogo",
+        "background": {
+          "_type": "picture",
+          "_local": "/assets/img/piet/stadium.webp",
+          "_w": 2105,
+          "_h": 1120
+        },
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/piet/wordmark.webp",
+          "_w": 1050,
+          "_h": 180
+        },
+        "eyebrow": {
+          "_type": "localeString",
+          "pt": "Farmers League · SS/FW25",
+          "en": "Farmers League · SS/FW25"
+        },
+        "text": {
+          "_type": "localeText",
+          "pt": "Criação de materiais visuais e assets gráficos para a marca Piet. Aplicação de identidade visual em peças digitais e físicas, em colaboração com a equipe de criação para garantir unidade estética e consistência visual.",
+          "en": "Visual materials and graphic assets for Piet. Visual identity applied across digital and physical pieces, in collaboration with the creative team to ensure aesthetic unity and visual consistency."
+        }
+      },
+      {
+        "_key": "k000y",
+        "_type": "imageGrid",
+        "title": {
+          "_type": "localeString",
+          "pt": "Logos / Assets",
+          "en": "Logos / Assets"
+        },
+        "columns": 3,
+        "ratio": "portrait",
+        "background": {
+          "_type": "picture",
+          "_local": "/assets/img/piet/stadium.webp",
+          "_w": 2105,
+          "_h": 1120
+        },
+        "light": false,
+        "images": [
+          {
+            "_type": "picture",
+            "_local": "/assets/img/piet/poster-01.webp",
+            "_w": 600,
+            "_h": 750,
+            "_key": "k000z"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/piet/poster-02.webp",
+            "_w": 600,
+            "_h": 750,
+            "_key": "k0010"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/piet/poster-03.webp",
+            "_w": 600,
+            "_h": 750,
+            "_key": "k0011"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/piet/poster-04.webp",
+            "_w": 600,
+            "_h": 750,
+            "_key": "k0012"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/piet/poster-05.webp",
+            "_w": 600,
+            "_h": 750,
+            "_key": "k0013"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/piet/poster-06.webp",
+            "_w": 600,
+            "_h": 750,
+            "_key": "k0014"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/piet/poster-07.webp",
+            "_w": 600,
+            "_h": 750,
+            "_key": "k0015"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/piet/poster-08.webp",
+            "_w": 600,
+            "_h": 750,
+            "_key": "k0016"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/piet/poster-09.webp",
+            "_w": 600,
+            "_h": 750,
+            "_key": "k0017"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/piet/poster-10.webp",
+            "_w": 600,
+            "_h": 750,
+            "_key": "k0018"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/piet/poster-11.webp",
+            "_w": 600,
+            "_h": 750,
+            "_key": "k0019"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/piet/poster-12.webp",
+            "_w": 600,
+            "_h": 750,
+            "_key": "k001a"
+          }
+        ]
+      },
+      {
+        "_key": "k001b",
+        "_type": "fullImage",
+        "image": {
+          "_type": "picture",
+          "_local": "/assets/pages/p09.webp",
+          "_w": 2105,
+          "_h": 1489
+        },
+        "caption": {
+          "_type": "localeString",
+          "pt": "Beanies",
+          "en": "Beanies"
+        }
+      },
+      {
+        "_key": "k001c",
+        "_type": "fullImage",
+        "image": {
+          "_type": "picture",
+          "_local": "/assets/pages/p10.webp",
+          "_w": 2105,
+          "_h": 1489
+        },
+        "caption": {
+          "_type": "localeString",
+          "pt": "Cachecóis",
+          "en": "Scarves"
+        }
+      },
+      {
+        "_key": "k001d",
+        "_type": "fullImage",
+        "image": {
+          "_type": "picture",
+          "_local": "/assets/pages/p11.webp",
+          "_w": 2105,
+          "_h": 1489
+        },
+        "caption": {
+          "_type": "localeString",
+          "pt": "Aplicações de identidade",
+          "en": "Identity applications"
+        }
+      },
+      {
+        "_key": "k001e",
+        "_type": "textBlock",
+        "align": "left",
+        "eyebrow": {
+          "_type": "localeString",
+          "pt": "Manual de marca",
+          "en": "Brand manual"
+        },
+        "title": {
+          "_type": "localeString",
+          "pt": "Manual Ilustrado de Etiquetagem e Padrões",
+          "en": "Illustrated Labeling and Standards Manual"
+        },
+        "text": {
+          "_type": "localeText",
+          "pt": "Manual desenvolvido para padronizar a comunicação visual e técnica aplicada às peças da marca: diretrizes de etiquetagem, acabamentos, posicionamentos e proporções gráficas. Construído sobre a linguagem estética da Piet, une precisão técnica e expressão criativa, com ilustrações que facilitam a aplicação dos padrões pelos setores de desenvolvimento, produção e design.",
+          "en": "A manual created to standardize the visual and technical communication applied to the brand's garments: labeling guidelines, finishes, placements and graphic proportions. Built on Piet's aesthetic language, it combines technical precision and creative expression, with illustrations that make the standards easy to apply across development, production and design."
+        }
+      },
+      {
+        "_key": "k001f",
+        "_type": "fullImage",
+        "image": {
+          "_type": "picture",
+          "_local": "/assets/pages/p27.webp",
+          "_w": 2105,
+          "_h": 1489
+        }
+      },
+      {
+        "_key": "k001g",
+        "_type": "fullImage",
+        "image": {
+          "_type": "picture",
+          "_local": "/assets/pages/p28.webp",
+          "_w": 2105,
+          "_h": 1489
+        }
+      }
+    ]
+  },
+  {
+    "_id": "brand-kidsuper-piet",
+    "_type": "brand",
+    "name": "KidSuper × Piet",
+    "slug": {
+      "_type": "slug",
+      "current": "kidsuper-piet"
+    },
+    "tagline": {
+      "_type": "localeString",
+      "pt": "Paris Fashion Week · janeiro 2025",
+      "en": "Paris Fashion Week · January 2025"
+    },
+    "cover": {
+      "_type": "picture",
+      "_local": "/assets/pages/p12.webp",
+      "_w": 2105,
+      "_h": 1489,
+      "alt": "Página 12 do portfólio"
+    },
+    "sections": [
+      {
+        "_key": "k001h",
+        "_type": "heroImage",
+        "image": {
+          "_type": "picture",
+          "_local": "/assets/pages/p12.webp",
+          "_w": 2105,
+          "_h": 1489
+        }
+      },
+      {
+        "_key": "k001i",
+        "_type": "textBlock",
+        "align": "left",
+        "eyebrow": {
+          "_type": "localeString",
+          "pt": "Paris Fashion Week · 25 jan 2025",
+          "en": "Paris Fashion Week · Jan 25, 2025"
+        },
+        "title": {
+          "_type": "localeString",
+          "pt": "KidSuper Studios × Piet",
+          "en": "KidSuper Studios × Piet"
+        },
+        "text": {
+          "_type": "localeText",
+          "pt": "Peças da colaboração KidSuper × Piet apresentadas na Paris Fashion Week e no desfile da Piet na São Paulo Fashion Week (11 de abril de 2025).",
+          "en": "Pieces from the KidSuper × Piet collaboration, shown at Paris Fashion Week and at Piet's São Paulo Fashion Week show (April 11, 2025)."
+        }
+      },
+      {
+        "_key": "k001j",
+        "_type": "fullImage",
+        "image": {
+          "_type": "picture",
+          "_local": "/assets/pages/p13.webp",
+          "_w": 2105,
+          "_h": 1489
+        }
+      },
+      {
+        "_key": "k001k",
+        "_type": "fullImage",
+        "image": {
+          "_type": "picture",
+          "_local": "/assets/pages/p14.webp",
+          "_w": 2105,
+          "_h": 1489
+        }
+      },
+      {
+        "_key": "k001l",
+        "_type": "fullImage",
+        "image": {
+          "_type": "picture",
+          "_local": "/assets/pages/p15.webp",
+          "_w": 2105,
+          "_h": 1489
+        }
+      }
+    ]
+  },
+  {
+    "_id": "brand-amen",
+    "_type": "brand",
+    "name": "Welcome to Amen",
+    "slug": {
+      "_type": "slug",
+      "current": "amen"
+    },
+    "tagline": {
+      "_type": "localeString",
+      "pt": "Logos e assets · @welcometoamen",
+      "en": "Logos and assets · @welcometoamen"
+    },
+    "cover": {
+      "_type": "picture",
+      "_local": "/assets/pages/p33.webp",
+      "_w": 2105,
+      "_h": 1489,
+      "alt": "Página 33 do portfólio"
+    },
+    "sections": [
+      {
+        "_key": "k001m",
+        "_type": "heroLogo",
+        "logo": {
+          "_type": "picture",
+          "_local": "/assets/img/amen/logos.webp",
+          "_w": 1178,
+          "_h": 1012
+        },
+        "eyebrow": {
+          "_type": "localeString",
+          "pt": "@welcometoamen",
+          "en": "@welcometoamen"
+        },
+        "text": {
+          "_type": "localeText",
+          "pt": "Logos e assets gráficos para a Welcome to Amen.",
+          "en": "Logos and graphic assets for Welcome to Amen."
+        }
+      },
+      {
+        "_key": "k001n",
+        "_type": "imageGrid",
+        "title": {
+          "_type": "localeString",
+          "pt": "Lookbook",
+          "en": "Lookbook"
+        },
+        "columns": 4,
+        "ratio": "tall",
+        "light": false,
+        "images": [
+          {
+            "_type": "picture",
+            "_local": "/assets/img/amen/look-1.webp",
+            "_w": 502,
+            "_h": 1489,
+            "_key": "k001o"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/amen/look-2.webp",
+            "_w": 533,
+            "_h": 1489,
+            "_key": "k001p"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/amen/look-3.webp",
+            "_w": 499,
+            "_h": 1489,
+            "_key": "k001q"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/amen/look-4.webp",
+            "_w": 547,
+            "_h": 1489,
+            "_key": "k001r"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "brand-exclusivist",
+    "_type": "brand",
+    "name": "Exclusivist",
+    "slug": {
+      "_type": "slug",
+      "current": "exclusivist"
+    },
+    "tagline": {
+      "_type": "localeString",
+      "pt": "Logos e assets",
+      "en": "Logos and assets"
+    },
+    "cover": {
+      "_type": "picture",
+      "_local": "/assets/pages/p35.webp",
+      "_w": 2105,
+      "_h": 1489,
+      "alt": "Página 35 do portfólio"
+    },
+    "sections": [
+      {
+        "_key": "k001s",
+        "_type": "heroTitle",
+        "title": {
+          "_type": "localeString",
+          "pt": "Exclusivist",
+          "en": "Exclusivist"
+        },
+        "eyebrow": {
+          "_type": "localeString",
+          "pt": "Logos / Assets",
+          "en": "Logos / Assets"
+        },
+        "text": {
+          "_type": "localeText",
+          "pt": "Variações de logo e assets gráficos para a Exclusivist.",
+          "en": "Logo variations and graphic assets for Exclusivist."
+        }
+      },
+      {
+        "_key": "k001t",
+        "_type": "imageGrid",
+        "columns": 3,
+        "ratio": "landscape",
+        "light": true,
+        "images": [
+          {
+            "_type": "picture",
+            "_local": "/assets/img/exclusivist/logo-1.webp",
+            "_w": 644,
+            "_h": 438,
+            "_key": "k001u"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/exclusivist/logo-2.webp",
+            "_w": 673,
+            "_h": 435,
+            "_key": "k001v"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/exclusivist/logo-3.webp",
+            "_w": 675,
+            "_h": 437,
+            "_key": "k001w"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/exclusivist/logo-4.webp",
+            "_w": 645,
+            "_h": 437,
+            "_key": "k001x"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/exclusivist/logo-5.webp",
+            "_w": 673,
+            "_h": 434,
+            "_key": "k001y"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/img/exclusivist/logo-6.webp",
+            "_w": 675,
+            "_h": 438,
+            "_key": "k001z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "brand-fance",
+    "_type": "brand",
+    "name": "Fance",
+    "slug": {
+      "_type": "slug",
+      "current": "fance"
+    },
+    "tagline": {
+      "_type": "localeString",
+      "pt": "Estampas e campanha",
+      "en": "Prints and campaign"
+    },
+    "cover": {
+      "_type": "picture",
+      "_local": "/assets/pages/p36.webp",
+      "_w": 2105,
+      "_h": 1489,
+      "alt": "Página 36 do portfólio"
+    },
+    "sections": [
+      {
+        "_key": "k0020",
+        "_type": "heroImage",
+        "image": {
+          "_type": "picture",
+          "_local": "/assets/pages/p36.webp",
+          "_w": 2105,
+          "_h": 1489
+        }
+      },
+      {
+        "_key": "k0021",
+        "_type": "textBlock",
+        "align": "left",
+        "eyebrow": {
+          "_type": "localeString",
+          "pt": "Estampas e campanha",
+          "en": "Prints and campaign"
+        },
+        "title": {
+          "_type": "localeString",
+          "pt": "Fance",
+          "en": "Fance"
+        },
+        "text": {
+          "_type": "localeText",
+          "pt": "Lettering, estampas e direção visual da campanha.",
+          "en": "Lettering, prints and visual direction for the campaign."
+        }
+      },
+      {
+        "_key": "k0022",
+        "_type": "fullImage",
+        "image": {
+          "_type": "picture",
+          "_local": "/assets/pages/p37.webp",
+          "_w": 2105,
+          "_h": 1489
+        }
+      }
+    ]
+  },
+  {
+    "_id": "brandsPage",
+    "_type": "brandsPage",
+    "lead": {
+      "_type": "localeText",
+      "pt": "Identidade visual, assets gráficos e materiais de marca. Escolha uma marca para ver os trabalhos.",
+      "en": "Visual identity, graphic assets and brand materials. Pick a brand to see the work."
+    },
+    "brands": [
+      {
+        "_type": "reference",
+        "_ref": "brand-piet",
+        "_key": "k0023"
+      },
+      {
+        "_type": "reference",
+        "_ref": "brand-kidsuper-piet",
+        "_key": "k0024"
+      },
+      {
+        "_type": "reference",
+        "_ref": "brand-amen",
+        "_key": "k0025"
+      },
+      {
+        "_type": "reference",
+        "_ref": "brand-exclusivist",
+        "_key": "k0026"
+      },
+      {
+        "_type": "reference",
+        "_ref": "brand-fance",
+        "_key": "k0027"
+      }
+    ]
+  },
+  {
+    "_id": "productPage",
+    "_type": "productPage",
+    "eyebrow": {
+      "_type": "localeString",
+      "pt": "Desenvolvimento de Produto — Piet e P_Andrade",
+      "en": "Product Development — Piet and P_Andrade"
+    },
+    "years": "2024 · 2025 · 2026",
+    "text": {
+      "_type": "localeText",
+      "pt": "O desenvolvimento de produto é a etapa que transforma conceito e ideias da peça em realidade, com soluções técnicas, garante viabilidade de produção e assegura que cada peça exista exatamente como foi imaginada. As fichas técnicas são o manual completo de cada produto: descrevem medidas, costuras, tecidos, acabamentos e processos, garantindo que qualquer fabricante produza a peça com precisão. São elas que tornam a criação executável.",
+      "en": "Product development is the stage that turns a garment's concept and ideas into reality: it brings technical solutions, ensures production feasibility and makes sure each piece exists exactly as it was imagined. Tech packs are the complete manual for each product — they describe measurements, seams, fabrics, finishes and processes, so any manufacturer can produce the piece with precision. They are what make the creation executable."
+    },
+    "stats": [
+      {
+        "_type": "stat",
+        "_key": "k0028",
+        "value": "20+",
+        "label": {
+          "_type": "localeString",
+          "pt": "coleções e cápsulas",
+          "en": "collections and capsules"
+        }
+      },
+      {
+        "_type": "stat",
+        "_key": "k0029",
+        "value": "600+",
+        "label": {
+          "_type": "localeString",
+          "pt": "peças desenvolvidas e lançadas",
+          "en": "pieces developed and released"
+        }
+      },
+      {
+        "_type": "stat",
+        "_key": "k002a",
+        "value": "350+",
+        "label": {
+          "_type": "localeString",
+          "pt": "fichas técnicas",
+          "en": "tech packs"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "_type": "project",
+        "_key": "k002b",
+        "title": {
+          "_type": "localeString",
+          "pt": "Desfile Piet — SPFW, Estádio do Pacaembu",
+          "en": "Piet show — SPFW, Pacaembu Stadium"
+        },
+        "description": {
+          "_type": "localeText",
+          "pt": "Responsável pelo desenvolvimento de produto e fichas técnicas do desfile da Piet na São Paulo Fashion Week, realizado no Estádio do Pacaembu, com as coleções Piet Farmers League 1 e 2.",
+          "en": "Responsible for product development and tech packs for Piet's São Paulo Fashion Week show at Pacaembu Stadium, featuring the Piet Farmers League 1 and 2 collections."
+        },
+        "tags": [
+          {
+            "_type": "reference",
+            "_ref": "tag-piet",
+            "_key": "k002c"
+          }
+        ],
+        "images": [
+          {
+            "_type": "picture",
+            "_local": "/assets/pages/p18.webp",
+            "_w": 2105,
+            "_h": 1489,
+            "alt": "Página 18 do portfólio",
+            "_key": "k002d"
+          }
+        ]
+      },
+      {
+        "_type": "project",
+        "_key": "k002e",
+        "title": {
+          "_type": "localeString",
+          "pt": "Piet — coleções",
+          "en": "Piet — collections"
+        },
+        "description": {
+          "_type": "localeText",
+          "pt": "Elaboração de mais de 350 fichas técnicas.",
+          "en": "Over 350 tech packs produced."
+        },
+        "tags": [
+          {
+            "_type": "reference",
+            "_ref": "tag-piet",
+            "_key": "k002f"
+          }
+        ],
+        "images": [
+          {
+            "_type": "picture",
+            "_local": "/assets/pages/p19.webp",
+            "_w": 2105,
+            "_h": 1489,
+            "alt": "Página 19 do portfólio",
+            "_key": "k002g"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/pages/p20.webp",
+            "_w": 2105,
+            "_h": 1489,
+            "alt": "Página 20 do portfólio",
+            "_key": "k002h"
+          }
+        ]
+      },
+      {
+        "_type": "project",
+        "_key": "k002i",
+        "title": {
+          "_type": "localeString",
+          "pt": "Piet × Swarovski",
+          "en": "Piet × Swarovski"
+        },
+        "description": {
+          "_type": "localeText",
+          "pt": "Desenvolvimento de produto da collab.",
+          "en": "Product development for the collaboration."
+        },
+        "tags": [
+          {
+            "_type": "reference",
+            "_ref": "tag-piet",
+            "_key": "k002j"
+          },
+          {
+            "_type": "reference",
+            "_ref": "tag-swarovski",
+            "_key": "k002k"
+          }
+        ],
+        "images": [
+          {
+            "_type": "picture",
+            "_local": "/assets/pages/p21.webp",
+            "_w": 2105,
+            "_h": 1489,
+            "alt": "Página 21 do portfólio",
+            "_key": "k002l"
+          }
+        ]
+      },
+      {
+        "_type": "project",
+        "_key": "k002m",
+        "title": {
+          "_type": "localeString",
+          "pt": "P_Andrade × Asics",
+          "en": "P_Andrade × Asics"
+        },
+        "description": {
+          "_type": "localeText",
+          "pt": "Desenvolvimento de produto da collab.",
+          "en": "Product development for the collaboration."
+        },
+        "tags": [
+          {
+            "_type": "reference",
+            "_ref": "tag-p-andrade",
+            "_key": "k002n"
+          },
+          {
+            "_type": "reference",
+            "_ref": "tag-asics",
+            "_key": "k002o"
+          }
+        ],
+        "images": [
+          {
+            "_type": "picture",
+            "_local": "/assets/pages/p22.webp",
+            "_w": 2105,
+            "_h": 1489,
+            "alt": "Página 22 do portfólio",
+            "_key": "k002p"
+          }
+        ]
+      },
+      {
+        "_type": "project",
+        "_key": "k002q",
+        "title": {
+          "_type": "localeString",
+          "pt": "Piet × Oakley",
+          "en": "Piet × Oakley"
+        },
+        "description": {
+          "_type": "localeText",
+          "pt": "Desenvolvimento de produto da collab.",
+          "en": "Product development for the collaboration."
+        },
+        "tags": [
+          {
+            "_type": "reference",
+            "_ref": "tag-piet",
+            "_key": "k002r"
+          },
+          {
+            "_type": "reference",
+            "_ref": "tag-oakley",
+            "_key": "k002s"
+          }
+        ],
+        "images": [
+          {
+            "_type": "picture",
+            "_local": "/assets/pages/p23.webp",
+            "_w": 2105,
+            "_h": 1489,
+            "alt": "Página 23 do portfólio",
+            "_key": "k002t"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/pages/p24.webp",
+            "_w": 2105,
+            "_h": 1489,
+            "alt": "Página 24 do portfólio",
+            "_key": "k002u"
+          }
+        ]
+      },
+      {
+        "_type": "project",
+        "_key": "k002v",
+        "title": {
+          "_type": "localeString",
+          "pt": "Piet × KidSuper Studios",
+          "en": "Piet × KidSuper Studios"
+        },
+        "description": {
+          "_type": "localeText",
+          "pt": "Desenvolvimento de produto da collab.",
+          "en": "Product development for the collaboration."
+        },
+        "tags": [
+          {
+            "_type": "reference",
+            "_ref": "tag-piet",
+            "_key": "k002w"
+          },
+          {
+            "_type": "reference",
+            "_ref": "tag-kidsuper",
+            "_key": "k002x"
+          }
+        ],
+        "images": [
+          {
+            "_type": "picture",
+            "_local": "/assets/pages/p25.webp",
+            "_w": 2105,
+            "_h": 1489,
+            "alt": "Página 25 do portfólio",
+            "_key": "k002y"
+          }
+        ]
+      },
+      {
+        "_type": "project",
+        "_key": "k002z",
+        "title": {
+          "_type": "localeString",
+          "pt": "Desenhos técnicos",
+          "en": "Technical drawings"
+        },
+        "description": {
+          "_type": "localeText",
+          "pt": "Desenhos técnicos de peças.",
+          "en": "Technical drawings of garments."
+        },
+        "tags": [
+          {
+            "_type": "reference",
+            "_ref": "tag-p-andrade",
+            "_key": "k0030"
+          }
+        ],
+        "images": [
+          {
+            "_type": "picture",
+            "_local": "/assets/pages/p16.webp",
+            "_w": 2105,
+            "_h": 1489,
+            "alt": "Página 16 do portfólio",
+            "_key": "k0031"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "designPage",
+    "_type": "designPage",
+    "lead": {
+      "_type": "localeText",
+      "pt": "Ilustração, editorial e design gráfico.",
+      "en": "Illustration, editorial and graphic design."
+    },
+    "projects": [
+      {
+        "_type": "project",
+        "_key": "k0032",
+        "title": {
+          "_type": "localeString",
+          "pt": "Cânhamo — impresso de conscientização",
+          "en": "Hemp — awareness print"
+        },
+        "description": {
+          "_type": "localeText",
+          "pt": "Ilustrações vetoriais (Adobe Illustrator) para um impresso sobre o cânhamo como matéria-prima sustentável. Projeto acadêmico do 4º semestre do Bacharelado em Design — Centro Universitário Senac Santo Amaro (2023).",
+          "en": "Vector illustrations (Adobe Illustrator) for a printed piece about hemp as a sustainable raw material. Academic project from the 4th semester of the Bachelor's in Design — Centro Universitário Senac Santo Amaro (2023)."
+        },
+        "tags": [
+          {
+            "_type": "reference",
+            "_ref": "tag-ilustracao",
+            "_key": "k0033"
+          },
+          {
+            "_type": "reference",
+            "_ref": "tag-editorial",
+            "_key": "k0034"
+          }
+        ],
+        "images": [
+          {
+            "_type": "picture",
+            "_local": "/assets/pages/p29.webp",
+            "_w": 2105,
+            "_h": 1489,
+            "alt": "Página 29 do portfólio",
+            "_key": "k0035"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/pages/p30.webp",
+            "_w": 2105,
+            "_h": 1489,
+            "alt": "Página 30 do portfólio",
+            "_key": "k0036"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/pages/p31.webp",
+            "_w": 2105,
+            "_h": 1489,
+            "alt": "Página 31 do portfólio",
+            "_key": "k0037"
+          },
+          {
+            "_type": "picture",
+            "_local": "/assets/pages/p32.webp",
+            "_w": 2105,
+            "_h": 1489,
+            "alt": "Página 32 do portfólio",
+            "_key": "k0038"
+          }
+        ]
+      },
+      {
+        "_type": "project",
+        "_key": "k0039",
+        "title": {
+          "_type": "localeString",
+          "pt": "Exposição Universo em Desencontro",
+          "en": "“Universo em Desencontro” exhibition"
+        },
+        "description": {
+          "_type": "localeText",
+          "pt": "Design gráfico da exposição idealizada pela Galeria Maloka na Casa de Angola, que dá visibilidade a artistas visuais das margens e periferias das grandes metrópoles do Brasil.",
+          "en": "Graphic design for the exhibition conceived by Galeria Maloka at Casa de Angola, giving visibility to visual artists from the margins and outskirts of Brazil's major cities."
+        },
+        "tags": [
+          {
+            "_type": "reference",
+            "_ref": "tag-design-grafico",
+            "_key": "k003a"
+          }
+        ],
+        "images": [
+          {
+            "_type": "picture",
+            "_local": "/assets/pages/p39.webp",
+            "_w": 2105,
+            "_h": 1489,
+            "alt": "Página 39 do portfólio",
+            "_key": "k003b"
+          }
+        ]
+      },
+      {
+        "_type": "project",
+        "_key": "k003c",
+        "title": {
+          "_type": "localeString",
+          "pt": "Pintura digital",
+          "en": "Digital painting"
+        },
+        "description": {
+          "_type": "localeText",
+          "pt": "Série de pinturas digitais.",
+          "en": "A series of digital paintings."
+        },
+        "tags": [
+          {
+            "_type": "reference",
+            "_ref": "tag-ilustracao",
+            "_key": "k003d"
+          }
+        ],
+        "images": [
+          {
+            "_type": "picture",
+            "_local": "/assets/pages/p38.webp",
+            "_w": 2105,
+            "_h": 1489,
+            "alt": "Página 38 do portfólio",
+            "_key": "k003e"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "tag-piet",
+    "_type": "tag",
+    "name": {
+      "_type": "localeString",
+      "pt": "Piet",
+      "en": "Piet"
+    }
+  },
+  {
+    "_id": "tag-swarovski",
+    "_type": "tag",
+    "name": {
+      "_type": "localeString",
+      "pt": "Swarovski",
+      "en": "Swarovski"
+    }
+  },
+  {
+    "_id": "tag-p-andrade",
+    "_type": "tag",
+    "name": {
+      "_type": "localeString",
+      "pt": "P_Andrade",
+      "en": "P_Andrade"
+    }
+  },
+  {
+    "_id": "tag-asics",
+    "_type": "tag",
+    "name": {
+      "_type": "localeString",
+      "pt": "Asics",
+      "en": "Asics"
+    }
+  },
+  {
+    "_id": "tag-oakley",
+    "_type": "tag",
+    "name": {
+      "_type": "localeString",
+      "pt": "Oakley",
+      "en": "Oakley"
+    }
+  },
+  {
+    "_id": "tag-kidsuper",
+    "_type": "tag",
+    "name": {
+      "_type": "localeString",
+      "pt": "KidSuper",
+      "en": "KidSuper"
+    }
+  },
+  {
+    "_id": "tag-ilustracao",
+    "_type": "tag",
+    "name": {
+      "_type": "localeString",
+      "pt": "Ilustração",
+      "en": "Illustration"
+    }
+  },
+  {
+    "_id": "tag-editorial",
+    "_type": "tag",
+    "name": {
+      "_type": "localeString",
+      "pt": "Editorial",
+      "en": "Editorial"
+    }
+  },
+  {
+    "_id": "tag-design-grafico",
+    "_type": "tag",
+    "name": {
+      "_type": "localeString",
+      "pt": "Design gráfico",
+      "en": "Graphic design"
+    }
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/marcas.html", "destination": "/marcas/", "permanent": true },
+    { "source": "/produto.html", "destination": "/produto/", "permanent": true },
+    { "source": "/design.html", "destination": "/design/", "permanent": true },
+    { "source": "/marca.html", "has": [{ "type": "query", "key": "m", "value": "(?<m>[a-z0-9-]+)" }], "destination": "/marcas/:m/", "permanent": true },
+    { "source": "/marca.html", "destination": "/marcas/", "permanent": true }
+  ]
+}

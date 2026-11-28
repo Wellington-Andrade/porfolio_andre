@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import Logos from "../components/Logos.astro";
+import Pic from "../components/Pic.astro";
+import { UI, t, href, type Lang } from "../lib/i18n";
+import { getSite } from "../lib/content";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const site = await getSite(lang);
+const { settings: s } = site;
+const tiles = (["marcas", "produto", "design"] as const).map((id) => ({ id, title: t(UI.nav[id], lang), ...s.tiles[id] }));
+---
+<Base lang={lang} site={site} page="home">
+  <section class="hero">
+    {s.heroLogo
+      ? <Pic img={s.heroLogo} class="hero-bg" eager sizes="clamp(1091px, 126vw, 1723px)" alt={`Logo de ${s.name}`} />
+      : <img class="hero-bg" src="/assets/img/logo-hero.webp" alt="" />}
+    <h1 class="visually-hidden">{s.name}</h1>
+    <button type="button" class="scroll-cue" aria-label={t(UI.scroll, lang)}>
+      <span class="scroll-cue-label">{t(UI.scroll, lang)}</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+    </button>
+  </section>
+  <Logos site={site} lang={lang} />
+  <section class="sections" aria-label={t(UI.sections, lang)}>
+    {tiles.map((tile) => (
+      <a class="section-tile" href={href(lang, `/${tile.id}/`)}>
+        {/* a primeira foto aparece; as outras entram em fade, uma de cada vez (ver site.js) */}
+        {tile.images.map((im, i) => (
+          <Pic img={im} class={tile.images.length > 1 ? (i === 0 ? "slide on" : "slide") : undefined} alt="" cover
+               sizes="(max-width: 860px) 100vw, 34vw" />
+        ))}
+        <div class="label"><h2>{tile.title}</h2>{tile.text && <p>{tile.text}</p>}</div>
+      </a>
+    ))}
+  </section>
+  {s.about && (
+    <section class="about wrap">
+      <h2>{t(UI.about, lang)}</h2>
+      <div><p class="text">{s.about}</p></div>
+    </section>
+  )}
+</Base>

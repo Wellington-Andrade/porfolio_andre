@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import Projects from "../components/Projects.astro";
+import { UI, t, type Lang } from "../lib/i18n";
+import { getSite } from "../lib/content";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const site = await getSite(lang);
+---
+<Base lang={lang} site={site} page="design" title="Design">
+  <section class="page-head">
+    <h1>Design</h1>
+    {site.design.lead && <p class="lead">{site.design.lead}</p>}
+  </section>
+  <Projects projects={site.design.projects} lang={lang} filterLabel={t(UI.filterType, lang)} />
+</Base>

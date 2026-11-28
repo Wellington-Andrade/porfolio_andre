@@ -1,0 +1,20 @@
+---
+// <img> responsivo a partir de uma imagem já resolvida (ver img() em lib/content.ts)
+import type { Img } from "../lib/content";
+interface Props { img: Img | null | undefined; sizes?: string; class?: string; eager?: boolean; alt?: string; cover?: boolean }
+const { img, sizes = "100vw", class: cls, eager = false, alt, cover = false } = Astro.props;
+---
+{img && (
+  <img
+    class={cls}
+    src={img.src}
+    srcset={img.srcset}
+    sizes={img.srcset ? sizes : undefined}
+    width={img.width}
+    height={img.height}
+    alt={alt ?? img.alt}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    style={cover && img.pos ? `object-position:${img.pos}` : undefined}
+  />
+)}

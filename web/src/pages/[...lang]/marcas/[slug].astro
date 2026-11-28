@@ -1,0 +1,11 @@
+---
+import View from "../../../views/Brand.astro";
+import { langFrom, brandPaths, notFound } from "../../../lib/routes";
+import { getSite } from "../../../lib/content";
+export const getStaticPaths = brandPaths;
+const lang = langFrom(Astro.params.lang);
+// na prévia (renderizada a cada acesso) a marca pode ter acabado de ser criada ou renomeada
+const { brands } = await getSite(lang || "pt");
+if (!lang || !brands.some((b) => b.slug === Astro.params.slug)) return notFound();
+---
+<View lang={lang} slug={Astro.params.slug!} />

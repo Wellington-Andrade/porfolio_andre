@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import Logos from "../components/Logos.astro";
+import Pic from "../components/Pic.astro";
+import { UI, t, href, type Lang } from "../lib/i18n";
+import { getSite } from "../lib/content";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const site = await getSite(lang);
+const title = t(UI.nav.marcas, lang);
+---
+<Base lang={lang} site={site} page="marcas" title={title}>
+  <section class="page-head">
+    <h1>{title}</h1>
+    {site.brandsLead && <p class="lead">{site.brandsLead}</p>}
+  </section>
+  <Logos site={site} lang={lang} inset toggle />
+  <div class="brand-grid">
+    {site.brands.map((b) => (
+      <a class="brand-card" href={href(lang, `/marcas/${b.slug}/`)}>
+        <div class="brand-cover"><Pic img={b.cover} alt="" cover sizes="(max-width: 860px) 100vw, 34vw" /></div>
+        <div class="brand-meta"><h2>{b.name}</h2></div>
+      </a>
+    ))}
+  </div>
+</Base>
