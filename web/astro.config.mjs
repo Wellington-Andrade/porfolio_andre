@@ -16,6 +16,9 @@ export default defineConfig({
   output: preview ? "server" : "static",
   adapter: vercel(),
   trailingSlash: "always",
+  // a ponte da prévia (visual editing) importa react/compiler-runtime, que é CommonJS:
+  // sem pré-empacotar, o navegador recebe o arquivo cru e o script quebra no servidor de dev
+  vite: { optimizeDeps: { include: ["react/compiler-runtime"] } },
   // Sem projeto do Sanity configurado o site roda em "modo local" (lê content/seed.json) e sem /admin.
   integrations: projectId
     ? [
