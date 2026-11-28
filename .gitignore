@@ -1,0 +1,15 @@
+# PDF original (~100 MB): passa do limite de 100 MB do GitHub e não é servido pelo site
+docs/
+
+# Vercel: vínculo local do projeto e token (.env.local)
+.vercel/
+site/.vercel/
+.env*
+site/.env*
+
+# configurações locais do editor/agente
+.claude/
+
+# sistema
+Thumbs.db
+.DS_Store
