@@ -349,14 +349,17 @@ function setupLightbox() {
 
   /* ---- gestos: clique = zoom, arrastar = mover, pinça = zoom, deslizar = trocar ---- */
   const pts = new Map();
-  let start = null, pinch = null, moved = false;
+  let start = null, pinch = null, moved = false, wasPinch = false;
   stage.addEventListener("pointerdown", (e) => {
-    stage.setPointerCapture(e.pointerId);
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
     pts.set(e.pointerId, [e.clientX, e.clientY]);
-    moved = false;
-    // lembra se o toque começou em cima da foto ou no fundo escuro em volta
-    if (pts.size === 1) start = { x: e.clientX, y: e.clientY, tx, ty, onImage: e.target.tagName === "IMG" };
+    if (pts.size === 1) {
+      // começo de um gesto novo; lembra se o toque foi na foto ou no fundo escuro em volta
+      moved = false; wasPinch = false;
+      start = { x: e.clientX, y: e.clientY, tx, ty, onImage: e.target.tagName === "IMG" };
+    }
     if (pts.size === 2) {
+      wasPinch = true; // gesto de dois dedos: no fim, não vira toque nem "deslizar pra trocar"
       const [a, b] = [...pts.values()];
       pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z, cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2 };
     }
@@ -379,7 +382,14 @@ function setupLightbox() {
     if (!pts.has(e.pointerId)) return;
     pts.delete(e.pointerId);
     if (pts.size < 2) pinch = null;
+    if (pts.size === 1 && wasPinch && start) {
+      // saiu um dedo da pinça: o que ficou continua arrastando a partir de onde está, sem pulo
+      const [x, y] = [...pts.values()][0];
+      start = { ...start, x, y, tx, ty };
+      return;
+    }
     if (pts.size > 0 || !start) return;
+    if (wasPinch) { start = null; return; } // fim da pinça: não troca de foto nem alterna zoom
     const dx = e.clientX - start.x, dy = e.clientY - start.y;
     if (!moved && e.type === "pointerup" && !start.onImage) {
       // clique no fundo, fora da foto: fecha (ou só tira o zoom, se estiver ampliada)
