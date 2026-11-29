@@ -34,6 +34,7 @@ const VisualEditing = PREVIEW ? (await import("@sanity/astro/visual-editing")).V
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script is:inline>/* navegador de dentro de apps (Instagram, Facebook, TikTok...): a página rola dentro do body e as telas cheias usam --tela (px) em vez de vh/svh/lvh, senão a página pula quando as barras do app somem/voltam */(function(){if(!/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|TikTok|musical_ly|Bytedance|Snapchat|Twitter|LinkedInApp|Line\//i.test(navigator.userAgent))return;var d=document.documentElement,w=0;d.classList.add("app-nav");function m(){if(innerWidth===w)return;w=innerWidth;d.style.setProperty("--tela",innerHeight+"px")}m();addEventListener("resize",m)})();</script>
   <title>{fullTitle}</title>
   <meta name="description" content={desc}>
   <link rel="canonical" href={url}>

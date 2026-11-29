@@ -465,3 +465,18 @@ p { margin: 0; }
   .scroll-cue { top: calc(100svh - 150px); }
 }
 @media (prefers-reduced-motion: reduce) { .scroll-cue svg { animation: none; } }
+
+
+/* ---------- navegador de dentro de apps (Instagram, Facebook, TikTok...) ---------- */
+/* As barras desses apps somem e voltam ao rolar e mudam a altura da tela: com alturas em vh/svh/lvh a página pula.
+   Correção: a página rola dentro do <body> (assim o app não mexe nas barras) e as telas cheias usam --tela,
+   a altura medida em px quando a página abre (só é refeita se a largura mudar, ao girar o celular). */
+html.app-nav { height: 100%; overflow: hidden; scroll-behavior: auto; }
+html.app-nav body { height: 100%; overflow-y: auto; overscroll-behavior-y: none; -webkit-overflow-scrolling: touch; }
+html.app-nav .hero { min-height: calc(var(--tela) + 40px); }
+html.app-nav .scroll-cue { top: calc(var(--tela) - 64px); }
+html.app-nav .bh { min-height: calc(var(--tela) - 64px); }
+html.app-nav .bh-solid { min-height: calc(var(--tela) * .78); }
+@media (max-width: 860px) { html.app-nav .bh:not(.bh-plain) { min-height: calc(var(--tela) * .82); } }
+html.app-nav .brand-page > .bh:first-child:not(.bh-plain):not(.bh-solid) { min-height: calc(var(--tela) + 36px); }
+html.app-nav .lightbox { height: var(--tela); }

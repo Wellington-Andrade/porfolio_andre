@@ -522,8 +522,11 @@ function setupScrollCue() {
   if (!cue) return;
   const label = cue.querySelector(".scroll-cue-label");
   if (label) cue.setAttribute("aria-label", label.textContent);
-  const update = () => cue.classList.toggle("hide", scrollY > 40);
-  addEventListener("scroll", update, { passive: true });
+  // no navegador de dentro de apps a página rola dentro do <body> (ver "app-nav" no <head>)
+  const appNav = document.documentElement.classList.contains("app-nav");
+  const pageY = () => (appNav ? document.body.scrollTop : scrollY);
+  const update = () => cue.classList.toggle("hide", pageY() > 40);
+  document.addEventListener("scroll", update, { passive: true, capture: true });
   update();
   cue.addEventListener("click", () => {
     const target = document.querySelector(".logos") || document.querySelector(".sections");
