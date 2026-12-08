@@ -1,6 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
-import Projects from "../components/Projects.astro";
+import Logos from "../components/Logos.astro";
+import BrandLinks from "../components/BrandLinks.astro";
+import Cards from "../components/Cards.astro";
 import { UI, t, type Lang } from "../lib/i18n";
 import { getSite } from "../lib/content";
 interface Props { lang: Lang }
@@ -17,5 +19,8 @@ const p = site.product;
       <ul class="stats">{p.stats.map((s) => <li><strong>{s.value}</strong><span>{s.label}</span></li>)}</ul>
     )}
   </section>
-  <Projects projects={p.projects} lang={lang} filterLabel={t(UI.filterBrand, lang)} />
+  <Logos logos={p.logos} lang={lang} inset toggle />
+  <BrandLinks items={p.brands} area="produto" lang={lang} />
+  <Cards items={p.works} area="produto" lang={lang} title={t(UI.showsTitle, lang)} />
+  <Cards items={p.brands} area="produto" lang={lang} title={p.works.length ? t(UI.brandsTitle, lang) : undefined} />
 </Base>

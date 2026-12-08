@@ -157,18 +157,18 @@ const MARKS = {"a01-menu":{"geral":[38,82,185,15],"pagmarcas":[38,115,185,15],"m
 // passo: [imagem, texto, [[marca, número?], ...], dica?]
 const T = {
   incluir: {
-    title: "Incluir", lead: "Criar coisas novas: marcas, seções, projetos, logos e fotos da home.",
+    title: "Incluir", lead: "Criar coisas novas: marcas, desfiles, projetos, seções, logos e fotos da home.",
     topics: {
       marca: {
-        title: "Uma marca nova, do zero", sub: "Passo a passo completo, com uma marca de exemplo (MAREZ, fictícia).",
+        title: "Uma marca nova, do zero", sub: "Passo a passo completo, com uma marca de exemplo (MAREZ, fictícia). Os passos sem imagem mudaram desde os prints.",
         steps: [
           ["t01-nova-marca", "Em <span class=ui>Marcas</span>, clique no <span class=ui>+</span> lá em cima.", ["mais"]],
-          ["t02-nome-digitado", "Escreva o <b>nome</b> e clique em <span class=ui>Generate</span> pra criar o endereço (o final do link: /marcas/<b>marez</b>).", ["nome", "generate"], "Os campos com <b>!</b> vermelho são obrigatórios."],
-          ["t02-nome-digitado", "Na <b>Capa do card</b>: <span class=ui>Upload</span> manda uma foto do computador. <span class=ui>Select</span> escolhe uma que já subiu antes.", ["upload", "select"], "Também dá pra <b>arrastar o arquivo</b> direto pro campo."],
+          ["t02-nome-digitado", "Na aba <span class=ui>Geral</span>, escreva o <b>nome</b> e clique em <span class=ui>Generate</span> pra criar o endereço (o final do link: /design/<b>marez</b> e /produto/<b>marez</b>).", ["nome", "generate"], "Os campos com <b>!</b> vermelho são obrigatórios."],
+          [null, "Ainda em <span class=ui>Geral</span>: suba o <b>Logo (faixa)</b>, PNG branco com fundo transparente. Ele aparece na faixa de logos e no card enquanto a marca não tiver capa. Escreva também o <b>Resumo</b>, uma linha que aparece quando alguém compartilha o link."],
+          [null, "Agora abra a aba <span class=ui>Design</span> ou <span class=ui>Produto</span>, conforme o trabalho. Na <b>Capa do card</b>: <span class=ui>Upload</span> manda uma foto do computador. <span class=ui>Select</span> escolhe uma que já subiu antes.", ["upload", "select"], "Também dá pra <b>arrastar o arquivo</b> direto pro campo."],
           ["t03-biblioteca", "Se usou <span class=ui>Select</span>, é só clicar na imagem.", ["escolhida"]],
-          ["t04-card-pronto", "Endereço e capa prontos. Tudo salva sozinho: olha o <b>Saved</b> lá embaixo.", ["endereco", "capa", "salvo"]],
-          ["t04b-alt-resumo", "Escreva a <b>descrição da imagem</b> (o que aparece nela) e o <b>Resumo</b>, uma linha que aparece quando alguém compartilha o link.", ["alt", "resumo"]],
-          ["t05-pagina-vazia", "Agora monte a página: aba <span class=ui>Página</span> → <span class=ui>Add item</span>.", ["pagina", "add"]],
+          [null, "Escreva a <b>descrição da imagem</b> (o que aparece nela). Tudo salva sozinho: olha o <b>Saved</b> lá embaixo."],
+          [null, "Na mesma aba, monte a página: <b>Página em Design</b> (ou <b>Página em Produto</b>) → <span class=ui>Add item</span>.", [], "A marca que trabalha nas duas áreas tem duas páginas, uma em cada aba. Preencha só a aba que for usar."],
           ["t06-escolher-template", "Escolha um template. Pra uma abertura igual à da Piet: <b>Abertura com logo</b>.", ["logo"], "Não sabe qual usar? Veja <a href='#templates'>os 9 templates</a>."],
           ["t07-abertura-logo-vazia", "No campo <b>Logo</b>, clique em <span class=ui>Select</span> (ou <span class=ui>Upload</span>).", ["select"], "O logo precisa ser <b>PNG com fundo transparente</b>. Uma foto comum aparece como um retângulo."],
           ["t08-logo-escolhido", "Logo escolhido.", ["logo"]],
@@ -183,37 +183,38 @@ const T = {
           ["t17-texto-centralizado", "Mais uma seção: <b>Texto</b>, com alinhamento <b>Centralizado</b>.", ["alinhamento"]],
           ["t18-secoes-prontas", "As seções ficam empilhadas na ordem da página. Arraste pelos pontinhos pra reordenar. Quando estiver tudo certo: <span class=ui>Publish</span>.", ["secoes", "publish"], "Antes de publicar, tudo é <b>rascunho</b> (Draft) e não aparece no site."],
           ["t19-publicado", "Publicado! A bolinha da marca fica verde.", ["aviso", "bolinha"]],
-          ["t20-ligar-marca", "Último passo, que é fácil esquecer: abra <span class=ui>Página Marcas</span>, clique em <span class=ui>Add item</span> e busque a marca.", ["busca", "marez"], "Só aparecem no site as marcas que estão nessa lista."],
-          ["t21-marca-na-lista", "A marca entra no fim da lista. Arraste pra posição que quiser e clique em <span class=ui>Publish</span>.", ["marez", "publish"]],
+          [null, "Último passo, que é fácil esquecer: abra <span class=ui>Página Design</span> (ou <span class=ui>Página Produto</span>), em <b>Marcas</b> clique em <span class=ui>Add item</span> e busque a marca.", [], "Só aparecem em cada aba as marcas que estão na lista dela. Marca das duas áreas entra nas duas listas."],
+          [null, "A marca entra no fim da lista. Arraste pra posição que quiser (é a ordem dos cards e da faixa de logos) e clique em <span class=ui>Publish</span>."],
         ],
         result: { title: "Como ficou no site", text: "A marca de exemplo depois de publicada.", imgs: [["t22-site-card", ["card"]], ["t23-site-abertura", ["linha", "logo", "texto"]], ["t24-site-grade", ["titulo", "cards"]], ["t25-site-texto", ["linha", "titulo", "texto"]]] },
       },
       secao: {
         title: "Uma seção numa marca que já existe", sub: "Adicionar uma grade, um texto ou uma imagem em qualquer marca.",
         steps: [
-          ["a07-secoes", "Abra a marca, vá na aba <span class=ui>Página</span> e veja a lista de seções.", ["lista"]],
+          ["a07-secoes", "Abra a marca, vá na aba <span class=ui>Design</span> ou <span class=ui>Produto</span> e veja a lista de seções. Desfiles e projetos têm uma lista só.", ["lista"]],
           ["a12-add-item", "Clique em <span class=ui>Add item</span> no fim da lista e escolha o template.", ["menu"]],
           ["a14-menu-secao", "Quer a seção num lugar específico? No <span class=ui>⋯</span> de uma seção: <b>Add item before</b> (antes) ou <b>after</b> (depois).", ["tres", "antes", "depois"]],
         ],
         after: "Preencha, feche a janela e clique em <span class=ui>Publish</span>.",
       },
       projeto: {
-        title: "Um projeto em Produto ou Design", sub: "Fichas técnicas, collabs, ilustrações…",
+        title: "Um desfile ou projeto autoral", sub: "Desfiles ficam em Produto; projetos autorais (Cânhamo…) em Design.",
         steps: [
-          ["a19-produto-projetos", "Em <span class=ui>Produto</span> (ou <span class=ui>Design</span>), desça até <b>Projetos</b> e clique em <span class=ui>Add item</span>.", ["add"]],
-          ["a20-projeto-textos", "Título e descrição, em português e inglês.", ["titulo", "descricao"]],
-          ["a21-projeto-tags-imagens", "<b>Tags</b> viram os botões de filtro da página. Em <b>Imagens</b>: 1 imagem ocupa a largura toda, várias viram uma grade de 2.", ["tags", "imagens"], "Pra criar uma tag nova (uma marca nova no filtro), use <b>Create</b> dentro do campo de tag."],
+          [null, "Em <span class=ui>Desfiles e projetos</span>, clique no <span class=ui>+</span> lá em cima."],
+          [null, "Escreva o <b>nome</b> (português e inglês), clique em <span class=ui>Generate</span> pro endereço e suba a <b>Capa do card</b>."],
+          [null, "Monte a página em <b>Seções da página</b> com <span class=ui>Add item</span>, igual numa marca.", [], "Collabs e fichas técnicas de uma marca vão na aba <b>Produto</b> da própria marca, não aqui."],
+          [null, "Pra aparecer no site: desfile em <span class=ui>Página Produto</span> → <b>Desfiles</b>; projeto em <span class=ui>Página Design</span> → <b>Projetos autorais</b>. <span class=ui>Add item</span>, busque e arraste pra ordem certa."],
         ],
-        after: "Clique em <span class=ui>Publish</span>.",
+        after: "Clique em <span class=ui>Publish</span> no documento e na página.",
       },
       home: {
-        title: "Logos de clientes e fotos da home", sub: "A faixa “Já trabalhei com”, as fotos que trocam sozinhas e o texto Sobre.",
+        title: "Logos e fotos da home", sub: "A faixa “Já trabalhei com”, as fotos que trocam sozinhas e o texto Sobre.",
         steps: [
-          ["a16-geral", "Abra <span class=ui>Geral e Home</span>. As abas separam o que é o quê: <b>Geral</b>, <b>Home</b> e <b>Logos de clientes</b>.", ["abas"]],
-          ["a18-home-bloco", "Em <b>Home</b>, cada bloco (Marcas, Produto, Design) tem uma frase e as fotos que se alternam sozinhas.", ["frase", "fotos"]],
+          [null, "Abra <span class=ui>Geral e Home</span>. As abas separam o que é o quê: <b>Geral</b> (nome, contatos, Sobre) e <b>Home</b>."],
+          ["a18-home-bloco", "Em <b>Home</b>, cada bloco (Design e Produto) tem uma frase e as fotos que se alternam sozinhas.", ["frase", "fotos"]],
           ["a17-home-logo", "O logo grande da primeira tela também fica aqui.", ["logo"]],
         ],
-        after: "Logos de clientes: PNG branco com fundo transparente. Arraste pra mudar a ordem da faixa.",
+        after: "Os logos da faixa vêm de cada marca (campo <b>Logo (faixa)</b>, aba Geral): PNG branco com fundo transparente. A ordem é a das listas de Marcas na Página Design e na Página Produto; a home junta as duas. Quer uma marca só na faixa, sem card? Desligue <b>Tem card e página</b> na marca (como a Havaianas).",
       },
     },
   },
@@ -223,7 +224,7 @@ const T = {
       texto: {
         title: "Trocar um texto", sub: "Qualquer texto do site.",
         steps: [
-          ["a03-piet-aberta", "Abra o documento (por exemplo, uma marca). As abas separam o card da página.", ["tabs"]],
+          [null, "Abra o documento (por exemplo, uma marca). As abas separam <b>Geral</b> (nome, logo, resumo), <b>Design</b> e <b>Produto</b> (capa e página de cada área)."],
           ["a11-secao-textos", "Clique na seção e edite. Português à esquerda, inglês à direita.", ["pt", "en"]],
           ["a03-piet-aberta", "Clique em <span class=ui>Publish</span> pra mandar pro site.", ["publish"], "Enquanto não publicar, a mudança é só um rascunho."],
         ],
@@ -237,10 +238,10 @@ const T = {
         after: "Depois, <span class=ui>Publish</span>.",
       },
       ordem: {
-        title: "Mudar a ordem", sub: "Das seções de uma página ou dos cards de marca.",
+        title: "Mudar a ordem", sub: "Das seções de uma página ou dos cards de Design e Produto.",
         steps: [
           ["a07-secoes", "Seções: segure nos <b>pontinhos</b> à esquerda e arraste.", ["arrastar"]],
-          ["a15-pagina-marcas", "Ordem dos cards em <span class=ui>Página Marcas</span>: mesma coisa, arraste.", ["arrastar"]],
+          [null, "Ordem dos cards: em <span class=ui>Página Design</span> ou <span class=ui>Página Produto</span>, arraste nas listas de Marcas, Desfiles ou Projetos autorais. A ordem das marcas também é a da faixa de logos."],
         ],
         after: "E <span class=ui>Publish</span>.",
       },
@@ -260,7 +261,7 @@ const T = {
       duplicar: {
         title: "Duplicar uma marca pra aproveitar a estrutura", sub: "Começar uma marca nova a partir de uma pronta.",
         steps: [
-          ["a13-menu-documento", "No <span class=ui>⋯</span> lá embaixo, clique em <b>Duplicate</b>. Sai uma cópia com todas as seções: só trocar nome, endereço, textos e imagens.", ["tres", "duplicar"], "Lembre de clicar em <b>Generate</b> pra criar um endereço novo, e de adicionar a cópia em Página Marcas."],
+          ["a13-menu-documento", "No <span class=ui>⋯</span> lá embaixo, clique em <b>Duplicate</b>. Sai uma cópia com todas as seções: só trocar nome, endereço, textos e imagens.", ["tres", "duplicar"], "Lembre de clicar em <b>Generate</b> pra criar um endereço novo, e de adicionar a cópia na Página Design ou na Página Produto."],
         ],
       },
     },
@@ -275,13 +276,13 @@ const T = {
       },
       esconder: {
         title: "Esconder uma marca sem apagar", sub: "O jeito mais seguro: dá pra voltar depois.",
-        steps: [["d01-tirar-da-lista", "Em <span class=ui>Página Marcas</span>, no <span class=ui>⋯</span> da marca: <b>Remove</b>. Ela sai do site, mas continua guardada em Marcas.", ["tres", "remove"]]],
+        steps: [[null, "Em <span class=ui>Página Design</span> ou <span class=ui>Página Produto</span>, no <span class=ui>⋯</span> da marca: <b>Remove</b>. Ela sai daquela aba, mas continua guardada em Marcas. Vale também pra desfiles e projetos."]],
         after: "E <span class=ui>Publish</span>. Pra voltar com ela, é só adicionar de novo na lista.",
       },
       apagar: {
         title: "Apagar uma marca de vez", sub: "Não tem volta. Prefira esconder, se tiver dúvida.",
         steps: [
-          ["d01-tirar-da-lista", "Primeiro tire a marca de <span class=ui>Página Marcas</span> e publique.", ["remove"], "Se ela ainda estiver na lista, o admin avisa que ela está sendo usada."],
+          [null, "Primeiro tire a marca das listas da <span class=ui>Página Design</span> e da <span class=ui>Página Produto</span> e publique.", [], "Se ela ainda estiver numa lista, o admin avisa que ela está sendo usada."],
           ["d02-menu-apagar", "Abra a marca e, no <span class=ui>⋯</span> lá embaixo, clique em <b>Delete</b>.", ["tres", "delete"]],
           ["d03-confirmar-apagar", "Confirme em <b>Delete document</b>.", ["confirmar"]],
           ["d04-apagado", "Pronto, ela sumiu da lista.", ["aviso"]],
@@ -323,18 +324,20 @@ const TEMPLATES = [
 ];
 
 const FAQ = [
-  ["Publiquei e não apareceu no site", "Três coisas pra conferir: <b>1)</b> clicou em <b>Publish</b>? Rascunho não aparece. <b>2)</b> Se é uma marca nova, ela precisa estar na lista de <b>Página Marcas</b>. <b>3)</b> Depois de publicar, o site leva cerca de <b>1 a 2 minutos</b> pra atualizar. Recarregue a página."],
+  ["Publiquei e não apareceu no site", "Três coisas pra conferir: <b>1)</b> clicou em <b>Publish</b>? Rascunho não aparece. <b>2)</b> Se é uma marca, desfile ou projeto novo, ele precisa estar na lista da <b>Página Design</b> ou da <b>Página Produto</b>. <b>3)</b> Depois de publicar, o site leva cerca de <b>1 a 2 minutos</b> pra atualizar. Recarregue a página."],
   ["O que é Draft e Published?", "<b>Draft</b> é rascunho: só você vê, no admin e na Prévia. <b>Published</b> é o que está no site. Você pode mexer à vontade e só publicar quando estiver pronto."],
   ["Qual tamanho de imagem eu mando?", "Mande o <b>arquivo original</b>: o site gera sozinho as versões menores pra cada tela. Pra imagem de ponta a ponta, o ideal é ter pelo menos <b>2000 px</b> de largura. Cartazes e cards: uns 1200 px já ficam bons. JPG, PNG ou WebP."],
   ["Meu logo apareceu com um fundo (um retângulo)", "O campo de logo espera <b>PNG com fundo transparente</b>. Se o arquivo tem fundo, ele aparece. Exporte de novo sem fundo."],
   ["Meu logo ficou pequeno demais", "O logo nunca é esticado além do tamanho real do arquivo (pra não ficar borrado). Use um PNG com pelo menos <b>1500 px</b> de largura."],
   ["Preciso preencher o inglês?", "Não. Campo em inglês vazio = o site usa o texto em português. Dá pra traduzir depois, quando quiser."],
-  ["Como subo várias fotos de uma vez?", "Numa lista de imagens (grade, projeto, fotos da home), arraste vários arquivos juntos do computador pra dentro da lista."],
-  ["Como mudo a ordem das marcas?", "Em <b>Página Marcas</b>, arraste pelos pontinhos e publique."],
-  ["Como escondo uma marca sem perder nada?", "Tire ela da lista de <b>Página Marcas</b> e publique. Ela continua guardada em Marcas e volta quando você quiser. Veja <a href='#excluir/esconder'>Esconder uma marca</a>."],
+  ["Como subo várias fotos de uma vez?", "Numa lista de imagens (grade, fotos da home), arraste vários arquivos juntos do computador pra dentro da lista."],
+  ["Como mudo a ordem das marcas?", "Na <b>Página Design</b> ou <b>Página Produto</b>, arraste pelos pontinhos e publique. É também a ordem da faixa de logos."],
+  ["Uma marca pode estar em Design e em Produto?", "Pode, e é um documento só. Cada aba da marca (<b>Design</b> e <b>Produto</b>) tem sua capa e sua página, e a marca entra na lista das duas páginas."],
+  ["Quero uma marca só na faixa de logos, sem card", "Abra a marca e desligue <b>Tem card e página</b> (aba Geral). Ela continua na faixa, sem card nem página. É o caso da Havaianas."],
+  ["Como escondo uma marca sem perder nada?", "Tire ela da lista da <b>Página Design</b> ou <b>Página Produto</b> e publique. Ela continua guardada em Marcas e volta quando você quiser. Veja <a href='#excluir/esconder'>Esconder uma marca</a>."],
   ["Errei um texto e já publiquei", "Sem drama: corrija e publique de novo. Cada documento também tem <b>histórico</b> (ícone de relógio, lá em cima) pra voltar a uma versão anterior."],
   ["Apaguei uma marca sem querer", "Documento apagado não volta pelo admin. Por isso, na dúvida, <b>esconda</b> em vez de apagar. Se acontecer, chame o Wellington."],
-  ["Posso mudar o endereço (/marcas/…) de uma marca?", "Pode, mas o link antigo para de funcionar. Se já mandou o link pra alguém, melhor manter."],
+  ["Posso mudar o endereço (/design/… ou /produto/…) de uma marca?", "Pode, mas o link antigo para de funcionar. Se já mandou o link pra alguém, melhor manter."],
   ["O que é a descrição da imagem?", "Uma frase curta dizendo o que tem na foto. Ajuda quem usa leitor de tela e o Google. Não aparece visualmente no site."],
   ["Onde vejo os templates funcionando?", "Na página <b>/modelos/</b> do site, que fica fora do menu. Ou aqui em <a href='#templates'>Templates</a>."],
   ["Funciona no celular?", "Funciona, mas é bem mais confortável editar no computador."],
@@ -354,6 +357,7 @@ function shot(id, keys = [], numbered = true) {
   }).join("");
   return `<div class="shot" data-zoom><img src="${IMG}${id}.webp" alt="" loading="lazy" width="800" height="500">${boxes}</div>`;
 }
+// passo sem print (null): a tela mudou desde que os prints foram feitos
 const legend = (items) => `<ul class="legend">${items.map((t, i) => `<li><i>${i + 1}</i>${t}</li>`).join("")}</ul>`;
 
 function home() {
@@ -362,7 +366,7 @@ function home() {
     <h1>O que você<br>quer fazer?</h1>
     <p>Guia rápido do admin do portfólio. Escolha uma ação: cada tópico tem passos curtos, com a tela e o lugar exato do clique.</p>
     <div class="big">
-      <a href="#incluir"><span class="ico">＋</span><b>Incluir</b><small>Marca nova, seção, projeto, logo de cliente, fotos da home.</small></a>
+      <a href="#incluir"><span class="ico">＋</span><b>Incluir</b><small>Marca nova, desfile, projeto, seção, logos e fotos da home.</small></a>
       <a href="#editar"><span class="ico">✎</span><b>Editar</b><small>Trocar texto ou imagem, mudar ordem, ajustar recorte.</small></a>
       <a href="#excluir"><span class="ico">−</span><b>Excluir</b><small>Tirar seção, esconder ou apagar uma marca.</small></a>
     </div>
@@ -388,7 +392,7 @@ function topic(key, id) {
   const ids = Object.keys(c.topics), i = ids.indexOf(id);
   const prev = ids[i - 1], next = ids[i + 1];
   const steps = t.steps.map(([img, txt, keys, tip]) => `
-    <li class="step"><div class="txt"><p>${txt}</p></div>${shot(img, keys)}${tip ? `<p class="tip">${tip}</p>` : ""}</li>`).join("");
+    <li class="step"><div class="txt"><p>${txt}</p></div>${img ? shot(img, keys) : ""}${tip ? `<p class="tip">${tip}</p>` : ""}</li>`).join("");
   const after = t.after ? `<li class="step"><div class="txt"><p>${t.after}</p></div></li>` : "";
   const result = t.result ? `<div class="result"><h2>${t.result.title}</h2><p>${t.result.text}</p><div class="duo">${t.result.imgs.map(([im, k]) => shot(im, k, false)).join("")}</div></div>` : "";
   return `<section class="page"><a class="crumb" href="#${key}">← ${c.title}</a><h1>${t.title}</h1><p class="lead">${t.sub}</p>
@@ -398,7 +402,7 @@ function topic(key, id) {
 
 function receitas() {
   return `<section class="page"><a class="crumb" href="#">← Início</a><h1>Receitas</h1>
-    <p class="lead">Como cada marca de hoje foi montada. Pra fazer uma parecida, empilhe as mesmas seções na aba Página. Ou use <b>Duplicate</b> numa marca pronta e só troque o conteúdo.</p>
+    <p class="lead">Como cada marca de hoje foi montada. Pra fazer uma parecida, empilhe as mesmas seções na aba Design ou Produto da marca. Ou use <b>Duplicate</b> numa marca pronta e só troque o conteúdo.</p>
     ${RECEITAS.map((r) => `<div class="recipe" id="r-${r.id}"><h2>${r.title}</h2>
       ${shot(r.img, r.marks)}${legend(r.legend)}
       ${r.img2 ? shot(r.img2, r.marks2) + legend(r.legend2) : ""}
@@ -409,10 +413,10 @@ function receitas() {
 function mapa() {
   return `<section class="page"><a class="crumb" href="#">← Início</a><h1>O que cada campo mostra</h1>
     <p class="lead">Onde cada coisa que você preenche aparece no site.</p>
-    <div class="recipe"><h2>Card na página Marcas</h2>${shot("t22-site-card", ["card"], false)}
-      <p class="tip" style="margin-left:0">Vem da aba <b>Card</b>: <b>Capa do card</b> + <b>Nome</b>. O <b>Resumo</b> não aparece aqui: ele vai pro preview quando alguém compartilha o link.</p></div>
+    <div class="recipe"><h2>Card em Design e Produto</h2>${shot("t22-site-card", ["card"], false)}
+      <p class="tip" style="margin-left:0"><b>Nome</b> (aba Geral) + <b>Capa do card</b> (aba Design ou Produto). Sem capa, o card mostra o <b>Logo (faixa)</b>; sem logo, a marca do André apagadinha. O <b>Resumo</b> não aparece aqui: ele vai pro preview quando alguém compartilha o link. Página sem nenhuma seção mostra o logo (ou o nome) e “Em breve”.</p></div>
     <div class="recipe"><h2>Abertura com logo</h2>${shot("s-piet", ["voltar", "linha", "logo", "texto", "fundo"])}
-      ${legend(["“← Marcas”: automático, sempre na primeira seção", "Linha de cima (pequena)", "Logo (PNG transparente)", "Texto", "Foto de fundo (escurecida)"])}</div>
+      ${legend(["“← Design” ou “← Produto”: automático, sempre na primeira seção", "Linha de cima (pequena)", "Logo (PNG transparente)", "Texto", "Foto de fundo (escurecida)"])}</div>
     <div class="recipe"><h2>Grade de imagens</h2>${shot("t24-site-grade", ["titulo", "cards"])}${legend(["Título", "Imagens · colunas e formato escolhidos no admin · foto de fundo atrás"])}</div>
     <div class="recipe"><h2>Texto centralizado</h2>${shot("t25-site-texto", ["linha", "titulo", "texto"])}${legend(["Linha de cima", "Título", "Texto"])}</div>
   </section>`;
@@ -433,7 +437,8 @@ function video() {
   return `<section class="page"><a class="crumb" href="#">← Início</a><h1>Marca nova em 1 minuto</h1>
     <p class="lead">O passo a passo completo, criando a MAREZ (uma marca fictícia) do zero até aparecer no site.</p>
     <div class="video"><video src="video-nova-marca.mp4" controls playsinline preload="metadata" poster="img/t23-site-abertura.webp"></video></div>
-    <p class="tip" style="margin-left:0">Prefere ler? <a href="#incluir/marca">O mesmo passo a passo em texto</a>.</p></section>`;
+    <p class="tip" style="margin-left:0"><b>Atenção:</b> o vídeo foi gravado antes da divisão em Design e Produto. Hoje a capa e as seções ficam na aba <b>Design</b> ou <b>Produto</b> da marca (não em “Card” e “Página”), e no fim a marca entra na lista da <b>Página Design</b> ou <b>Página Produto</b> (não existe mais Página Marcas). O resto é igual.</p>
+    <p class="tip" style="margin-left:0">Prefere ler? <a href="#incluir/marca">O mesmo passo a passo em texto</a>, já atualizado.</p></section>`;
 }
 
 function route() {

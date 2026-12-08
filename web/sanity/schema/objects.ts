@@ -39,23 +39,6 @@ export const picture = defineType({
   ],
 });
 
-export const clientLogo = defineType({
-  name: "clientLogo",
-  title: "Logo de cliente",
-  type: "object",
-  fields: [
-    defineField({ name: "name", title: "Nome da marca", type: "string", validation: (r) => r.required() }),
-    defineField({
-      name: "logo",
-      title: "Logo",
-      type: "picture",
-      description: "PNG ou WebP branco com fundo transparente.",
-      validation: (r) => r.required(),
-    }),
-  ],
-  preview: { select: { title: "name", media: "logo" } },
-});
-
 export const homeTile = defineType({
   name: "homeTile",
   title: "Bloco da home",
@@ -84,34 +67,4 @@ export const stat = defineType({
   preview: { select: { title: "value", subtitle: "label.pt" } },
 });
 
-/* Projeto das páginas Produto e Design: título, texto, tags (viram os filtros) e galeria. */
-export const project = defineType({
-  name: "project",
-  title: "Projeto",
-  type: "object",
-  fields: [
-    defineField({ name: "title", title: "Título", type: "localeString", validation: (r) => r.required() }),
-    defineField({ name: "description", title: "Descrição", type: "localeText" }),
-    defineField({
-      name: "tags",
-      title: "Tags (filtros)",
-      type: "array",
-      of: [{ type: "reference", to: [{ type: "tag" }] }],
-    }),
-    defineField({
-      name: "images",
-      title: "Imagens",
-      type: "array",
-      of: [{ type: "picture" }],
-      options: { layout: "grid" },
-      description: "1 imagem = largura toda. Várias = grade de 2 colunas.",
-      validation: (r) => r.min(1),
-    }),
-  ],
-  preview: {
-    select: { title: "title.pt", media: "images.0", tag: "tags.0.name.pt" },
-    prepare: ({ title, media, tag }) => ({ title, media, subtitle: tag ? `Projeto · ${tag}` : "Projeto" }),
-  },
-});
-
-export const objects = [localeString, localeText, picture, clientLogo, homeTile, stat, project];
+export const objects = [localeString, localeText, picture, homeTile, stat];

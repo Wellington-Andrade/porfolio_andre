@@ -4,9 +4,8 @@ export const LANGS: Lang[] = ["pt", "en"];
 
 type Str = string | { pt: string; en: string };
 export const UI = {
-  nav: { marcas: { pt: "Marcas", en: "Brands" }, produto: { pt: "Produto", en: "Product" }, design: "Design" },
+  nav: { design: "Design", produto: { pt: "Produto", en: "Product" } },
   workedWith: { pt: "Já trabalhei com", en: "Worked with" },
-  back: { pt: "← Marcas", en: "← Brands" },
   prev: { pt: "Anterior", en: "Previous" },
   next: { pt: "Próxima", en: "Next" },
   all: { pt: "Todos", en: "All" },
@@ -25,8 +24,11 @@ export const UI = {
   about: { pt: "Sobre", en: "About" },
   sections: { pt: "Seções", en: "Sections" },
   logosLabel: { pt: "Marcas com quem já trabalhei", en: "Brands I've worked with" },
-  filterBrand: { pt: "Filtrar por marca", en: "Filter by brand" },
-  filterType: { pt: "Filtrar por tipo", en: "Filter by type" },
+  jumpTo: { pt: "Ir para a marca", en: "Go to brand" },
+  brandsTitle: { pt: "Marcas", en: "Brands" },
+  showsTitle: { pt: "Desfiles", en: "Runway shows" },
+  projectsTitle: { pt: "Projetos autorais", en: "Personal projects" },
+  soon: { pt: "Em breve", en: "Coming soon" },
   productTitle: { pt: "Desenvolvimento<br>de Produto", en: "Product<br>Development" },
   description: {
     pt: "Portfólio de André Alves — design gráfico, design e desenvolvimento de produto para marcas de moda.",

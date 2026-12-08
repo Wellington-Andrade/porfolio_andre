@@ -14,7 +14,7 @@ const dataset: string = env.PUBLIC_SANITY_DATASET || "production";
 export const PREVIEW = env.PUBLIC_SANITY_VISUAL_EDITING_ENABLED === "true";
 export const SOURCE = projectId ? "sanity" : "local";
 
-const TYPES = ["settings", "brandsPage", "brand", "productPage", "designPage", "tag"];
+const TYPES = ["settings", "brand", "work", "productPage", "designPage"];
 const builder = projectId ? createImageUrlBuilder({ projectId, dataset }) : null;
 
 let cached: Promise<any[]> | null = null;
@@ -79,11 +79,6 @@ export async function getSite(lang: Lang) {
   const L = (v: any): string => (v == null ? "" : typeof v === "string" ? v : (lang === "en" && v.en) || v.pt || "");
   const ref = (r: any) => (r?._ref ? byId.get(r._ref) : null);
 
-  const project = (p: any) => {
-    const tags = (p.tags || []).map(ref).filter(Boolean).map((t: any) => ({ id: t._id, name: L(t.name) }));
-    return { key: p._key, title: L(p.title), description: L(p.description), tags, images: imgs(p.images) };
-  };
-
   const section = (s: any) => {
     const type = s._type;
     const base = { type, key: s._key, eyebrow: L(s.eyebrow), title: L(s.title), text: L(s.text), caption: L(s.caption) };
@@ -105,21 +100,59 @@ export async function getSite(lang: Lang) {
     return null;
   };
 
-  const brand = (b: any) => ({
+  const sections = (list: any[] | undefined) => (list || []).map(section).filter(Boolean);
+
+  // um card de Design ou Produto e a página que ele abre (marca, desfile ou projeto)
+  const brandItem = (b: any, area: Area): Item => ({
     id: b._id,
+    kind: "brand",
     name: b.name || "",
     slug: stegaClean(b.slug?.current) || "",
     tagline: L(b.tagline),
-    cover: img(b.cover),
-    sections: (b.sections || []).map(section).filter(Boolean),
+    logo: img(b.logo),
+    cover: img(area === "design" ? b.designCover : b.productCover),
+    sections: sections(area === "design" ? b.designSections : b.productSections),
   });
+  const workItem = (w: any): Item => ({
+    id: w._id,
+    kind: "work",
+    name: L(w.name),
+    slug: stegaClean(w.slug?.current) || "",
+    tagline: L(w.tagline),
+    logo: null,
+    cover: img(w.cover),
+    sections: sections(w.sections),
+  });
+  const withSlug = (d: any) => d?.slug?.current;
+  const brandsOf = (page: any) => (page.brands || []).map(ref).filter(withSlug);
+  const worksOf = (list: any[] | undefined) => (list || []).map(ref).filter(withSlug).map(workItem);
+  // marcas com "Tem card e página" desligado só entram na faixa de logos
+  const cards = (list: any[], area: Area) => list.filter((b) => b.hasPage !== false).map((b) => brandItem(b, area));
+  const logosOf = (list: any[]) =>
+    list.map((b) => ({ name: b.name || "", img: img(b.logo) })).filter((l) => l.img) as Logo[];
 
   const s = get("settings");
   const tile = (t: any) => ({ text: L(t?.text), images: imgs(t?.images) });
-  const brandsPage = get("brandsPage");
-  const brands = (brandsPage.brands || []).map(ref).filter((b: any) => b?.slug?.current).map(brand);
   const product = get("productPage");
   const design = get("designPage");
+  const productBrands = brandsOf(product);
+  const designBrands = brandsOf(design);
+  // faixa da home: as marcas de Produto e depois as que só estão em Design
+  const allBrands = [...new Map([...productBrands, ...designBrands].map((b: any) => [b._id, b])).values()];
+
+  const designArea = {
+    lead: L(design.lead),
+    logos: logosOf(designBrands),
+    brands: cards(designBrands, "design"),
+    works: worksOf(design.projects),
+  };
+  const productArea = {
+    eyebrow: L(product.eyebrow), years: product.years || "", text: L(product.text),
+    stats: (product.stats || []).map((x: any) => ({ value: x.value || "", label: L(x.label) })),
+    logos: logosOf(productBrands),
+    works: worksOf(product.shows),
+    brands: cards(productBrands, "produto"),
+  };
 
   return {
     settings: {
@@ -128,22 +161,20 @@ export async function getSite(lang: Lang) {
       email: s.email || "",
       about: L(s.about),
       heroLogo: img(s.heroLogo),
-      tiles: { marcas: tile(s.tileMarcas), produto: tile(s.tileProduto), design: tile(s.tileDesign) },
-      logos: (s.clientLogos || []).map((l: any) => ({ name: l.name || "", img: img(l.logo) })).filter((l: any) => l.img),
+      tiles: { design: tile(s.tileDesign), produto: tile(s.tileProduto) },
+      logos: logosOf(allBrands),
     },
-    brandsLead: L(brandsPage.lead),
-    brands,
-    product: {
-      eyebrow: L(product.eyebrow), years: product.years || "", text: L(product.text),
-      stats: (product.stats || []).map((x: any) => ({ value: x.value || "", label: L(x.label) })),
-      projects: (product.projects || []).map(project),
-    },
-    design: { lead: L(design.lead), projects: (design.projects || []).map(project) },
+    design: { ...designArea, items: [...designArea.brands, ...designArea.works] },
+    product: { ...productArea, items: [...productArea.works, ...productArea.brands] },
   };
 }
 
+export type Area = "design" | "produto";
+export interface Logo { name: string; img: Img }
+export interface Item {
+  id: string; kind: "brand" | "work"; name: string; slug: string; tagline: string;
+  logo: Img | null; cover: Img | null; sections: any[];
+}
 export type Site = Awaited<ReturnType<typeof getSite>>;
-export type Brand = Site["brands"][number];
-export type Section = NonNullable<Brand["sections"][number]>;
-export type Project = Site["product"]["projects"][number];
+export const areaOf = (site: Site, area: Area) => (area === "design" ? site.design : site.product);
 export const clean = (s: string) => stegaClean(s);

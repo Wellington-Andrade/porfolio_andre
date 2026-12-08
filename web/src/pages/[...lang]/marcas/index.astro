@@ -1,8 +1,0 @@
----
-import View from "../../../views/Brands.astro";
-import { langFrom, langPaths, notFound } from "../../../lib/routes";
-export const getStaticPaths = langPaths;
-const lang = langFrom(Astro.params.lang);
-if (!lang) return notFound();
----
-<View lang={lang} />

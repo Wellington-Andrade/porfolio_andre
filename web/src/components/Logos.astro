@@ -1,10 +1,9 @@
 ---
-// Faixa "Já trabalhei com". Na página de Marcas tem o botão temporário Passando × Estático.
+// Faixa "Já trabalhei com". Em Design e Produto tem o botão Passando × Estático.
 import { UI, t, type Lang } from "../lib/i18n";
-import { clean, type Site } from "../lib/content";
-interface Props { site: Site; lang: Lang; inset?: boolean; toggle?: boolean }
-const { site, lang, inset = false, toggle = false } = Astro.props;
-const logos = site.settings.logos;
+import { clean, type Logo } from "../lib/content";
+interface Props { logos: Logo[]; lang: Lang; inset?: boolean; toggle?: boolean }
+const { logos, lang, inset = false, toggle = false } = Astro.props;
 ---
 {logos.length > 0 && (
   <section class:list={["logos", { "logos-inset": inset }]} data-logos-toggle={toggle ? "" : undefined} aria-label={t(UI.logosLabel, lang)}>
@@ -22,7 +21,7 @@ const logos = site.settings.logos;
         {/* a lista é duplicada pra rolagem infinita emendar sem pulo; a cópia fica oculta pra leitores de tela */}
         {[false, true].map((copy) => (
           <ul class="logos-row" aria-hidden={copy ? "true" : undefined}>
-            {logos.map((l) => <li><img src={l.img!.src} alt={copy ? "" : clean(l.name)} loading="lazy" /></li>)}
+            {logos.map((l) => <li><img src={l.img.src} alt={copy ? "" : clean(l.name)} loading="lazy" /></li>)}
           </ul>
         ))}
       </div>

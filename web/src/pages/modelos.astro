@@ -13,7 +13,6 @@ const p = (path: string, ..._: number[]) => {
   return img({ _type: "picture", _local: path, _w: width, _h: height })!;
 };
 const poster = (n: number) => p(`/assets/img/piet/poster-${String(n).padStart(2, "0")}.webp`, 600, 750);
-const brand = { id: "modelo", name: "Marca exemplo", slug: "modelo", tagline: "", cover: null, sections: [] } as any;
 const lorem = "Texto de exemplo. Aqui entra a descrição do trabalho: o que foi feito, pra quem e por quê.";
 
 const demos: { name: string; note: string; s: any }[] = [
@@ -38,13 +37,13 @@ const demos: { name: string; note: string; s: any }[] = [
     s: { type: "credits", title: "Créditos", items: [{ role: "Direção criativa", name: "Nome Sobrenome" }, { role: "Fotografia", name: "Nome Sobrenome" }, { role: "Styling", name: "André Alves" }] } },
 ];
 ---
-<Base lang={lang} site={site} page="marca" title="Modelos de seção" single>
+<Base lang={lang} site={site} page="design" inner title="Modelos de seção" single>
   <meta name="robots" content="noindex" slot="head" />
   <div class="wrap bh-top"><h1 class="visually-hidden">Modelos de seção</h1></div>
   {demos.map((d) => (
     <>
       <div class="wrap model-label"><strong>{d.name}</strong><span>{d.note}</span></div>
-      <Section s={d.s} brand={brand} lang={lang} first={false} />
+      <Section s={d.s} name="Marca exemplo" lang={lang} first={false} />
     </>
   ))}
 </Base>

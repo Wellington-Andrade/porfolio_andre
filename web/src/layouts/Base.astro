@@ -6,12 +6,13 @@ import { PREVIEW, clean, type Site } from "../lib/content";
 interface Props {
   lang: Lang;
   site: Site;
-  page: "home" | "marcas" | "marca" | "produto" | "design";
+  page: "home" | "produto" | "design";
+  inner?: boolean; // página de marca/desfile/projeto (layout de ponta a ponta)
   title?: string;
   description?: string;
   single?: boolean; // página que só existe em português (sem versão /en)
 }
-const { lang, site, page, title, description, single = false } = Astro.props;
+const { lang, site, page, inner = false, title, description, single = false } = Astro.props;
 const s = site.settings;
 const fullTitle = clean(title ? `${title} — ${s.name}` : `${s.name} — ${t(UI.titleHome, lang)}`);
 const desc = clean(description || t(UI.description, lang));
@@ -19,9 +20,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
 const og = new URL("/assets/og.jpg", Astro.site);
 const other = single ? href(lang === "pt" ? "en" : "pt", "/") : swapLang(Astro.url.pathname, lang);
 const nav = [
-  ["marcas", t(UI.nav.marcas, lang)],
-  ["produto", t(UI.nav.produto, lang)],
   ["design", t(UI.nav.design, lang)],
+  ["produto", t(UI.nav.produto, lang)],
 ] as const;
 // textos que o script do navegador usa (visualizador, botão de copiar e-mail...)
 const strings = Object.fromEntries(
@@ -68,18 +68,18 @@ const VisualEditing = PREVIEW ? (await import("@sanity/astro/visual-editing")).V
     </script>
   )}
 </head>
-<body data-page={page}>
+<body data-page={inner ? "item" : page}>
   <header class="site-header">
     <a class="brand" href={href(lang, "/")}><img src="/assets/img/logo-96.webp" alt="" width="34" height="34">{s.name}</a>
     <nav aria-label={lang === "pt" ? "Principal" : "Main"}>
       {nav.map(([id, label]) => (
-        <a href={href(lang, `/${id}/`)} aria-current={page === id || (page === "marca" && id === "marcas") ? "page" : undefined}>{label}</a>
+        <a href={href(lang, `/${id}/`)} aria-current={page === id ? "page" : undefined}>{label}</a>
       ))}
       <a class="lang-switch" href={other} data-lang={lang === "pt" ? "en" : "pt"} hreflang={lang === "pt" ? "en" : "pt-BR"}
          title={t(UI.langLabel, lang)} aria-label={t(UI.langLabel, lang)}>{lang === "pt" ? "EN" : "PT"}</a>
     </nav>
   </header>
-  <main class={page === "marca" ? "brand-page" : page === "home" ? undefined : "wrap"}>
+  <main class={inner ? "brand-page" : page === "home" ? undefined : "wrap"}>
     <slot />
   </main>
   <footer class="site-footer">

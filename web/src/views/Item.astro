@@ -1,0 +1,43 @@
+---
+// Página de uma marca (na aba Design ou Produto), de um desfile ou de um projeto autoral
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Pic from "../components/Pic.astro";
+import { UI, t, href, type Lang } from "../lib/i18n";
+import { getSite, areaOf, clean, type Area } from "../lib/content";
+interface Props { lang: Lang; area: Area; slug: string }
+const { lang, area, slug } = Astro.props;
+const site = await getSite(lang);
+const items = areaOf(site, area).items;
+const i = items.findIndex((it) => it.slug === slug);
+const item = items[i];
+const n = items.length;
+const prev = items[(i - 1 + n) % n];
+const next = items[(i + 1) % n];
+const back = { href: href(lang, `/${area}/`), label: `← ${t(UI.nav[area], lang)}` };
+const startsWithHero = ["heroLogo", "heroTitle", "heroImage"].includes(item.sections[0]?.type as string);
+const empty = item.sections.length === 0;
+---
+<Base lang={lang} site={site} page={area} inner title={clean(item.name)} description={clean(item.tagline) || undefined}>
+  {empty ? (
+    /* página ainda sem seções: logo (ou nome) no preto, esperando o conteúdo do admin */
+    <section class="bh bh-solid">
+      <div class="wrap bh-content">
+        <a class="back" href={back.href}>{back.label}</a>
+        {item.logo
+          ? <h1 class="bh-logo"><Pic img={item.logo} eager alt={clean(item.name)} sizes="(max-width: 860px) 86vw, 760px" /></h1>
+          : <h1 class="bh-title">{item.name}</h1>}
+        <p class="eyebrow">{t(UI.soon, lang)}</p>
+      </div>
+    </section>
+  ) : !startsWithHero && (
+    <div class="wrap bh-top"><a class="back" href={back.href}>{back.label}</a><h1 class="visually-hidden">{item.name}</h1></div>
+  )}
+  {item.sections.map((s, k) => <Section s={s} name={item.name} back={back} lang={lang} first={k === 0 && startsWithHero} />)}
+  {n > 1 && (
+    <nav class="pager wrap">
+      <a href={href(lang, `/${area}/${prev.slug}/`)}><small>{t(UI.prev, lang)}</small>{prev.name}</a>
+      <a href={href(lang, `/${area}/${next.slug}/`)}><small>{t(UI.next, lang)}</small>{next.name}</a>
+    </nav>
+  )}
+</Base>

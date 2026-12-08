@@ -27,17 +27,33 @@ sanity.config.ts        admin: menu, prévia (Presentation), regras
 sanity/schema/
   objects.ts            texto PT/EN, imagem com ponto de interesse, projeto, logo...
   blocks.ts             os templates de seção das páginas de marca
-  documents.ts          Geral e Home, Marca, Página Marcas, Produto, Design, Tag
+  documents.ts          Geral e Home, Página Design, Página Produto, Marca, Desfile/Projeto
 src/lib/content.ts      busca o conteúdo (Sanity ou seed) e entrega pronto pras páginas
 src/lib/i18n.ts         rótulos fixos da interface (PT/EN) e rotas /en/
-src/views/              Home, Marcas, Marca, Produto, Design
-src/components/         Section (templates), Projects, Logos, Pic, Shot
+src/views/              Home, Design, Produto, Item (página de marca/desfile/projeto)
+src/components/         Section (templates), Cards, BrandLinks, Logos, Pic, Shot
 src/scripts/site.js     interações (visualizador com zoom, filtros, faixa de logos...)
 src/pages/modelos.astro catálogo dos templates (/modelos/, fora do menu, noindex)
 scripts/build-seed.mjs  ../site/assets/js/data.js -> content/seed.json
 scripts/migrate.mjs     content/seed.json -> .migration/import.ndjson (com as imagens)
-vercel.json             redireciona os links antigos (marca.html?m=piet -> /marcas/piet/)
+scripts/reorg-design-produto.mjs  reorganização de dez/2026 (sai Marcas; Design e Produto com cards)
+vercel.json             redireciona os links antigos (marca.html?m=piet e /marcas/piet/ -> /design/piet/)
 ```
+
+## Design e Produto
+
+Desde dez/2026 não existe mais a aba Marcas. Cada aba tem: faixa de logos (Passando/Estático),
+atalhos com o nome das marcas e cards. Cada card abre uma página montada com os templates:
+
+- **Marca** (`brand`): um documento só, com uma página em Design (`/design/piet/`) e outra em
+  Produto (`/produto/piet/`). Ela aparece na aba se estiver na lista de marcas da Página Design /
+  Página Produto. "Tem card e página" desligado = só logo na faixa (ex.: Havaianas).
+- **Desfile / Projeto** (`work`): desfiles na Página Produto, projetos autorais na Página Design.
+- Card sem capa mostra o logo da marca; página sem seções mostra o logo (ou o nome) e "Em breve".
+- A faixa da home junta as marcas de Produto e depois as que só estão em Design.
+
+Pra rodar com o `content/seed.json` (sem Sanity): `npm run dev -- --mode seed` (usa `.env.seed.local`
+com `PUBLIC_SANITY_PROJECT_ID=` vazio).
 
 ## Templates de seção (página de marca)
 

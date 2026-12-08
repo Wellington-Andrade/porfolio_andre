@@ -29,15 +29,23 @@ export default defineConfig({
         // "onde esse documento aparece no site" (botão de abrir na prévia)
         locations: {
           settings: defineLocations({ message: "Home e rodapé de todas as páginas", locations: [{ title: "Home", href: "/" }] }),
-          brandsPage: defineLocations({ locations: [{ title: "Marcas", href: "/marcas/" }] }),
-          productPage: defineLocations({ locations: [{ title: "Produto", href: "/produto/" }] }),
           designPage: defineLocations({ locations: [{ title: "Design", href: "/design/" }] }),
+          productPage: defineLocations({ locations: [{ title: "Produto", href: "/produto/" }] }),
           brand: defineLocations({
             select: { name: "name", slug: "slug.current" },
             resolve: (doc) => ({
               locations: [
-                { title: doc?.name || "Marca", href: `/marcas/${doc?.slug}/` },
-                { title: "Marcas", href: "/marcas/" },
+                { title: `${doc?.name || "Marca"} em Design`, href: `/design/${doc?.slug}/` },
+                { title: `${doc?.name || "Marca"} em Produto`, href: `/produto/${doc?.slug}/` },
+              ],
+            }),
+          }),
+          work: defineLocations({
+            select: { name: "name.pt", slug: "slug.current" },
+            resolve: (doc) => ({
+              locations: [
+                { title: `${doc?.name || "Página"} (desfile em Produto)`, href: `/produto/${doc?.slug}/` },
+                { title: `${doc?.name || "Página"} (projeto em Design)`, href: `/design/${doc?.slug}/` },
               ],
             }),
           }),
@@ -46,14 +54,14 @@ export default defineConfig({
         mainDocuments: [
           { route: "/", filter: `_id == "settings"` },
           { route: "/en/", filter: `_id == "settings"` },
-          { route: "/marcas/", filter: `_id == "brandsPage"` },
-          { route: "/en/marcas/", filter: `_id == "brandsPage"` },
-          { route: "/marcas/:slug/", filter: `_type == "brand" && slug.current == $slug` },
-          { route: "/en/marcas/:slug/", filter: `_type == "brand" && slug.current == $slug` },
-          { route: "/produto/", filter: `_id == "productPage"` },
-          { route: "/en/produto/", filter: `_id == "productPage"` },
           { route: "/design/", filter: `_id == "designPage"` },
           { route: "/en/design/", filter: `_id == "designPage"` },
+          { route: "/produto/", filter: `_id == "productPage"` },
+          { route: "/en/produto/", filter: `_id == "productPage"` },
+          { route: "/design/:slug/", filter: `_type in ["brand", "work"] && slug.current == $slug` },
+          { route: "/en/design/:slug/", filter: `_type in ["brand", "work"] && slug.current == $slug` },
+          { route: "/produto/:slug/", filter: `_type in ["brand", "work"] && slug.current == $slug` },
+          { route: "/en/produto/:slug/", filter: `_type in ["brand", "work"] && slug.current == $slug` },
         ],
       },
     }),

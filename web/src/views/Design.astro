@@ -1,16 +1,22 @@
 ---
 import Base from "../layouts/Base.astro";
-import Projects from "../components/Projects.astro";
+import Logos from "../components/Logos.astro";
+import BrandLinks from "../components/BrandLinks.astro";
+import Cards from "../components/Cards.astro";
 import { UI, t, type Lang } from "../lib/i18n";
 import { getSite } from "../lib/content";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const site = await getSite(lang);
+const d = site.design;
 ---
 <Base lang={lang} site={site} page="design" title="Design">
   <section class="page-head">
     <h1>Design</h1>
-    {site.design.lead && <p class="lead">{site.design.lead}</p>}
+    {d.lead && <p class="lead">{d.lead}</p>}
   </section>
-  <Projects projects={site.design.projects} lang={lang} filterLabel={t(UI.filterType, lang)} />
+  <Logos logos={d.logos} lang={lang} inset toggle />
+  <BrandLinks items={d.brands} area="design" lang={lang} />
+  <Cards items={d.brands} area="design" lang={lang} title={d.works.length ? t(UI.brandsTitle, lang) : undefined} />
+  <Cards items={d.works} area="design" lang={lang} title={t(UI.projectsTitle, lang)} />
 </Base>

@@ -33,22 +33,6 @@ document.addEventListener("click", (e) => {
   try { localStorage.setItem("lang", b.dataset.lang); } catch (err) {}
 });
 
-/* ---------- filtros de Produto / Design ---------- */
-function setupFilters() {
-  const bar = document.querySelector("[data-filters]");
-  const root = document.querySelector("[data-projects]");
-  if (!bar || !root) return;
-  bar.addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-tag]");
-    if (!btn) return;
-    bar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === btn));
-    const t = btn.dataset.tag;
-    root.querySelectorAll(".project").forEach((el) => {
-      el.hidden = !!t && !el.dataset.tags.split("|").includes(t);
-    });
-  });
-}
-
 /* ---------- lightbox ---------- */
 function setupLightbox() {
   const box = document.createElement("dialog");
@@ -233,7 +217,7 @@ function setupLightbox() {
   addEventListener("resize", () => box.open && apply(false));
 }
 
-/* ---------- logos: botão temporário Passando × Estático (página de Marcas) ---------- */
+/* ---------- logos: botão Passando × Estático (Design e Produto) ---------- */
 function setupLogosToggle() {
   const el = document.querySelector("[data-logos-toggle]");
   const bar = el?.querySelector(".logos-toggle");
@@ -349,7 +333,6 @@ function setupMotion() {
 }
 
 /* ---------- início ---------- */
-setupFilters();
 setupLogosToggle();
 setupTileSlides();
 setupLightbox();

@@ -1,0 +1,11 @@
+---
+import View from "../../../views/Item.astro";
+import { langFrom, itemPaths, notFound } from "../../../lib/routes";
+import { getSite, areaOf } from "../../../lib/content";
+export const getStaticPaths = itemPaths("produto");
+const lang = langFrom(Astro.params.lang);
+// na prévia (renderizada a cada acesso) a página pode ter acabado de ser criada ou renomeada
+const site = await getSite(lang || "pt");
+if (!lang || !areaOf(site, "produto").items.some((it) => it.slug === Astro.params.slug)) return notFound();
+---
+<View lang={lang} area="produto" slug={Astro.params.slug!} />

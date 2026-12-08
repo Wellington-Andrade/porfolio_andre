@@ -2,31 +2,31 @@
 // Um template de seção da página de marca (os mesmos tipos do admin: sanity/schema/blocks.ts)
 import Pic from "./Pic.astro";
 import Shot from "./Shot.astro";
-import { UI, t, href, type Lang } from "../lib/i18n";
-import { clean, type Brand, type Section } from "../lib/content";
-interface Props { s: Section; brand: Brand; lang: Lang; first: boolean }
-const { s, brand, lang, first } = Astro.props as { s: any; brand: Brand; lang: Lang; first: boolean };
+import type { Lang } from "../lib/i18n";
+import { clean } from "../lib/content";
+// name: nome da marca/desfile (alt do logo, título padrão); back: link "← Design" / "← Produto"
+interface Props { s: any; name: string; back?: { href: string; label: string }; lang: Lang; first: boolean }
+const { s, name, back, lang, first } = Astro.props;
 const RATIO: Record<string, string> = { portrait: "4 / 5", square: "1 / 1", landscape: "16 / 10", tall: "1 / 2.75" };
-const back = href(lang, "/marcas/");
-// só a primeira seção leva o título principal (h1) e o "← Marcas"
+// só a primeira seção leva o título principal (h1) e o "← Design" / "← Produto"
 const H = first ? "h1" : "h2";
 ---
 {(s.type === "heroLogo" || s.type === "heroTitle") && (
   <section class:list={["bh", { "bh-solid": !s.background }]}>
     {s.background && <Pic img={s.background} class="bh-bg" eager={first} alt="" cover />}
     <div class="wrap bh-content">
-      {first && <a class="back" href={back}>{t(UI.back, lang)}</a>}
+      {first && back && <a class="back" href={back.href}>{back.label}</a>}
       {s.eyebrow && <p class="eyebrow">{s.eyebrow}</p>}
       {s.type === "heroLogo"
-        ? <H class="bh-logo"><Pic img={s.logo} eager={first} alt={clean(brand.name)} sizes="(max-width: 860px) 86vw, 760px" /></H>
-        : <H class="bh-title">{s.title || brand.name}</H>}
+        ? <H class="bh-logo"><Pic img={s.logo} eager={first} alt={clean(name)} sizes="(max-width: 860px) 86vw, 760px" /></H>
+        : <H class="bh-title">{s.title || name}</H>}
       {s.text && <p class="lead">{s.text}</p>}
     </div>
   </section>
 )}
 {s.type === "heroImage" && (
   <section class="bh bh-plain">
-    {first && <div class="wrap bh-top"><a class="back" href={back}>{t(UI.back, lang)}</a><h1 class="visually-hidden">{brand.name}</h1></div>}
+    {first && <div class="wrap bh-top">{back && <a class="back" href={back.href}>{back.label}</a>}<h1 class="visually-hidden">{name}</h1></div>}
     <Shot img={s.image} lang={lang} class="bh-plain-img" eager={first} />
   </section>
 )}

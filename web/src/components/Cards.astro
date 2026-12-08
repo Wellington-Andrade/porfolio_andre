@@ -1,0 +1,28 @@
+---
+// Grade de cards de uma aba (Design / Produto): cada card abre a página da marca, desfile ou projeto.
+// Sem capa, o card mostra o logo da marca no preto (sem logo, a marca do André, apagadinha).
+import Pic from "./Pic.astro";
+import { href, type Lang } from "../lib/i18n";
+import type { Area, Item } from "../lib/content";
+interface Props { items: Item[]; area: Area; lang: Lang; title?: string }
+const { items, area, lang, title } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="card-group">
+    {title && <h2 class="block-title">{title}</h2>}
+    <div class="brand-grid">
+      {items.map((it) => (
+        <a class="brand-card" id={`${area}-${it.slug}`} href={href(lang, `/${area}/${it.slug}/`)}>
+          <div class:list={["brand-cover", { "brand-cover-logo": !it.cover && it.logo, "brand-cover-empty": !it.cover && !it.logo }]}>
+            {it.cover
+              ? <Pic img={it.cover} alt="" cover sizes="(max-width: 860px) 100vw, 34vw" />
+              : it.logo
+                ? <Pic img={it.logo} alt="" sizes="(max-width: 860px) 60vw, 20vw" />
+                : <img src="/assets/img/logo-96.webp" alt="" width="56" height="56" loading="lazy" />}
+          </div>
+          <div class="brand-meta"><h3>{it.name}</h3></div>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

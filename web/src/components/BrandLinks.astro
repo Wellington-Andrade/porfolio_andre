@@ -1,0 +1,13 @@
+---
+// Atalhos com o nome de cada marca da aba: clicou, abre a página da marca
+// (os logos da faixa não são clicáveis).
+import { UI, t, href, type Lang } from "../lib/i18n";
+import type { Area, Item } from "../lib/content";
+interface Props { items: Item[]; area: Area; lang: Lang }
+const { items, area, lang } = Astro.props;
+---
+{items.length > 1 && (
+  <nav class="filters brand-links" aria-label={t(UI.jumpTo, lang)}>
+    {items.map((it) => <a href={href(lang, `/${area}/${it.slug}/`)}>{it.name}</a>)}
+  </nav>
+)}
