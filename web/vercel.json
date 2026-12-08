@@ -1,4 +1,6 @@
 {
+  "framework": "astro",
+  "buildCommand": "astro build",
   "redirects": [
     {
       "source": "/index.html",
@@ -50,33 +52,63 @@
       "permanent": true
     },
     {
-      "source": "/marcas/kidsuper-piet/:rest*",
+      "source": "/marcas/kidsuper-piet",
       "destination": "/produto/kidsuper-piet-pfw-ss25/",
       "permanent": true
     },
     {
-      "source": "/marcas/:slug/:rest*",
+      "source": "/marcas/kidsuper-piet/",
+      "destination": "/produto/kidsuper-piet-pfw-ss25/",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/:slug",
       "destination": "/design/:slug/",
       "permanent": true
     },
     {
-      "source": "/marcas/:rest*",
+      "source": "/marcas/:slug/",
+      "destination": "/design/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/marcas/",
       "destination": "/design/",
       "permanent": true
     },
     {
-      "source": "/en/marcas/kidsuper-piet/:rest*",
+      "source": "/en/marcas/kidsuper-piet",
       "destination": "/en/produto/kidsuper-piet-pfw-ss25/",
       "permanent": true
     },
     {
-      "source": "/en/marcas/:slug/:rest*",
+      "source": "/en/marcas/kidsuper-piet/",
+      "destination": "/en/produto/kidsuper-piet-pfw-ss25/",
+      "permanent": true
+    },
+    {
+      "source": "/en/marcas/:slug",
       "destination": "/en/design/:slug/",
       "permanent": true
     },
     {
-      "source": "/en/marcas/:rest*",
+      "source": "/en/marcas/:slug/",
+      "destination": "/en/design/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/en/marcas/",
       "destination": "/en/design/",
+      "permanent": true
+    },
+    {
+      "source": "/en/marcas",
+      "destination": "/en/design/",
+      "permanent": true
+    },
+    {
+      "source": "/marcas",
+      "destination": "/design/",
       "permanent": true
     }
   ]
